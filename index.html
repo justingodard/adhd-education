@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADHD Education Guide</title>
+<style>
+:root {
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+  --border: 240 5.9% 90%;
+  --accent: 240 4.8% 95.9%;
+  --radius: 0.5rem;
+  --link: 217 91% 45%;
+  --link-hover: 217 91% 35%;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --border: 240 3.7% 15.9%;
+    --accent: 240 3.7% 15.9%;
+    --link: 213 94% 68%;
+    --link-hover: 213 94% 78%;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: ui-sans-serif, system-ui, -apple-system, "Inter", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 720px);
+  gap: 3rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 6rem;
+}
+/* Desktop-default nav (sticky sidebar). The mobile media query below
+   overrides this — it must come AFTER this block in the stylesheet for
+   the override to win the cascade on small screens. */
+.toc-fab { display: none; }
+.toc-backdrop { display: none; }
+nav.toc {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+  font-size: 0.875rem;
+  border-right: 1px solid hsl(var(--border));
+  padding-right: 1.5rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+}
+nav.toc .toc-title {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 0.75rem;
+}
+nav.toc .toc-close { display: none; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc li { margin: 0.35rem 0; }
+nav.toc a {
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+  display: block;
+  padding: 0.15rem 0;
+}
+nav.toc a:hover { color: hsl(var(--foreground)); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; padding: 1.5rem 1.25rem 6rem; gap: 1.5rem; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+
+  /* Collapsed by default. The trigger looks like a shadcn outline button;
+     opening it pops a compact menu directly above the trigger — a jump
+     menu, not a full-screen sheet. */
+  .toc-fab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    position: fixed;
+    left: 1.1rem;
+    right: 1.1rem;
+    bottom: 1.1rem;
+    width: auto;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 2px 10px hsl(0 0% 0% / 0.15);
+    cursor: pointer;
+    z-index: 40;
+  }
+  .toc-fab .chevron {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: hsl(var(--muted-foreground));
+    transition: transform 0.15s ease;
+  }
+  body.toc-open .toc-fab .chevron { transform: rotate(180deg); }
+
+  .toc-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    pointer-events: none;
+    z-index: 45;
+  }
+  body.toc-open .toc-backdrop { pointer-events: auto; }
+
+  nav.toc {
+    position: fixed;
+    left: 1.1rem;
+    right: 1.1rem;
+    top: auto;
+    bottom: 4.6rem;
+    width: auto;
+    max-height: 55vh;
+    overflow-y: auto;
+    border-right: none;
+    background: hsl(var(--background));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    padding: 0.4rem;
+    box-shadow: 0 12px 30px hsl(0 0% 0% / 0.2);
+    transform: translateY(0.5rem) scale(0.97);
+    transform-origin: bottom center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 50;
+  }
+  body.toc-open nav.toc {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  nav.toc .toc-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0.5rem;
+    margin-bottom: 0.15rem;
+  }
+  nav.toc .toc-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: hsl(var(--muted-foreground));
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  nav.toc li { margin: 0.1rem 0; }
+  nav.toc a {
+    padding: 0.5rem 0.55rem;
+    border-radius: calc(var(--radius) - 2px);
+    font-size: 0.85rem;
+  }
+  nav.toc a:hover { background: hsl(var(--accent)); color: hsl(var(--foreground)); }
+}
+
+main { min-width: 0; }
+h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.5rem;
+}
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid hsl(var(--border));
+  padding-bottom: 0.5rem;
+  margin: 2.5rem 0 1rem;
+  scroll-margin-top: 2rem;
+}
+h2 .heading-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  background: none;
+  border: none;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+h2 .heading-copy svg { width: 100%; height: 100%; }
+h2 .heading-copy:hover { color: hsl(var(--foreground)); }
+@media (hover: hover) {
+  h2:hover .heading-copy { opacity: 1; }
+}
+@media (hover: none) {
+  h2 .heading-copy { opacity: 0.55; }
+}
+h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.5rem;
+  scroll-margin-top: 2rem;
+}
+p { margin: 0.9rem 0; }
+p:first-of-type { margin-top: 0.25rem; }
+ul, ol { margin: 0.75rem 0; padding-left: 1.4rem; }
+li { margin: 0.4rem 0; }
+li > ul, li > ol { margin: 0.4rem 0; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+hr { border: none; border-top: 1px solid hsl(var(--border)); margin: 2.5rem 0; }
+code {
+  background: hsl(var(--muted));
+  padding: 0.15rem 0.4rem;
+  border-radius: calc(var(--radius) - 2px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+}
+blockquote {
+  border-left: 2px solid hsl(var(--border));
+  margin: 1rem 0;
+  padding-left: 1rem;
+  color: hsl(var(--muted-foreground));
+  font-style: italic;
+}
+.table-wrap { overflow-x: auto; margin: 1.25rem 0; -webkit-overflow-scrolling: touch; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.9rem;
+}
+th, td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: hsl(var(--muted));
+  font-weight: 600;
+}
+tr:nth-child(even) td { background: hsl(var(--accent) / 0.5); }
+a { color: hsl(var(--link)); text-decoration: underline; text-decoration-color: hsl(var(--link) / 0.4); text-underline-offset: 3px; }
+a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-hover)); }
+.subtitle { color: hsl(var(--muted-foreground)); font-size: 0.95rem; margin-bottom: 2rem; }
+
+/* Callouts — Apple Notes-style highlight: tinted background + matching
+   tinted foreground text, not just a bordered quote. */
+.callout {
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.callout p { margin: 0.5rem 0; }
+.callout p:first-of-type { margin-top: 0; }
+.callout p:last-of-type { margin-bottom: 0; }
+.callout-label {
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem !important;
+}
+.callout-important {
+  background: hsl(24 100% 95%);
+  color: hsl(21 90% 28%);
+}
+.callout-important strong { color: hsl(21 90% 24%); }
+.callout-important code { background: hsl(24 90% 90%); }
+.callout-note {
+  background: hsl(210 100% 96%);
+  color: hsl(215 85% 30%);
+}
+.callout-note strong { color: hsl(215 85% 26%); }
+.callout-note code { background: hsl(210 90% 91%); }
+.callout-tip {
+  background: hsl(150 60% 95%);
+  color: hsl(152 60% 24%);
+}
+.callout-tip strong { color: hsl(152 60% 20%); }
+.callout-tip code { background: hsl(150 55% 89%); }
+@media (prefers-color-scheme: dark) {
+  .callout-important { background: hsl(20 45% 16%); color: hsl(30 100% 78%); }
+  .callout-important strong { color: hsl(30 100% 82%); }
+  .callout-important code { background: hsl(20 40% 22%); }
+  .callout-note { background: hsl(215 45% 16%); color: hsl(210 100% 80%); }
+  .callout-note strong { color: hsl(210 100% 84%); }
+  .callout-note code { background: hsl(215 40% 22%); }
+  .callout-tip { background: hsl(152 40% 14%); color: hsl(150 80% 78%); }
+  .callout-tip strong { color: hsl(150 80% 82%); }
+  .callout-tip code { background: hsl(152 35% 20%); }
+}
+</style>
+</head>
+<body>
+<div class="toc-backdrop" onclick="document.body.classList.remove('toc-open')"></div>
+<button class="toc-fab" onclick="document.body.classList.add('toc-open')" aria-label="Open contents">
+  <span>Jump to section</span>
+  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="layout">
+<nav class="toc">
+  <div class="toc-title">
+    <span>On this page</span>
+    <button class="toc-close" onclick="document.body.classList.remove('toc-open')" aria-label="Close contents">&times;</button>
+  </div>
+  <ul>
+    <li><a href="#start-here-the-5-minute-version">Start Here: The 5-Minute Version</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#1-adult-adhd-inattentive-presentation-the-basics">1. Adult ADHD, Inattentive Presentation: The Basics</a></li>
+<li><a href="#2-how-it-actually-shows-up-day-to-day">2. How It Actually Shows Up Day-to-Day</a></li>
+<li><a href="#3-reframing-adhd-strengths-masking-rsd-and-burnout">3. Reframing ADHD: Strengths, Masking, RSD, and Burnout</a></li>
+<li><a href="#4-comorbidities-what-commonly-travels-with-adhd">4. Comorbidities: What Commonly Travels With ADHD</a></li>
+<li><a href="#5-treatment-landscape-for-general-understanding-not-medical-advice">5. Treatment Landscape (for general understanding, not medical advice)</a></li>
+<li><a href="#6-executive-function-strategies-practical-not-theoretical">6. Executive Function Strategies (practical, not theoretical)</a></li>
+<li><a href="#7-talking-about-it-constructively">7. Talking About It Constructively</a></li>
+<li><a href="#8-reading-list-resources">8. Reading List & Resources</a></li>
+<li><a href="#9-input-log">9. Input Log</a></li>
+  </ul>
+</nav>
+<main>
+<h1>ADHD Education Guide</h1>
+<p>A working document that consolidates articles, books, clinical material, and other sources on ADHD into one place, written for someone starting from zero with a focus on inattentive presentation. Each new source gets synthesized into the relevant section below rather than just linked and forgotten.</p>
+<hr />
+<h2 id="start-here-the-5-minute-version">Start Here: The 5-Minute Version<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#start-here-the-5-minute-version')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<ul>
+<li>ADHD is a neurodevelopmental condition affecting <strong>executive function</strong> — the brain's management system for attention, planning, memory, and self-regulation. It's not a focus problem so much as an <em>inconsistent regulation of attention</em> problem: too little focus on boring/routine things, sometimes too much focus (hyperfocus) on engaging things.</li>
+<li>There are three presentations: <strong>inattentive</strong>, <strong>hyperactive-impulsive</strong>, and <strong>combined</strong>. The inattentive type has no obvious hyperactivity, which is exactly why it gets missed for decades, especially in people who were quiet, high-achieving, or good at masking as kids.</li>
+<li>It's present from childhood (by definition, symptoms must predate age 12) even if it's only formally recognized as an adult. A late diagnosis doesn't mean it wasn't there — it means it wasn't caught.</li>
+<li>Adult inattentive ADHD looks like: chronic lateness/procrastination, losing things, zoning out mid-conversation, starting many things and finishing few, forgetting intentions, and a nagging sense of "why can't I just get it together" despite genuinely trying.</li>
+<li><strong>Objective cognitive tests (memory/attention lab tasks) are not how ADHD is diagnosed</strong>, and someone can score normally on them and still have real, daily-life-impairing ADHD. Diagnosis is based on clinical interview and symptom history, not a test score. This one point resolves a lot of confusion, so it's worth internalizing early.</li>
+<li>Treatment is usually a combination of medication (stimulants, most often), ADHD-specific therapy or coaching, and lifestyle fundamentals (sleep, exercise). None of these are "cures" — ADHD is managed, not eliminated.</li>
+<li>The most useful shift in mindset: symptoms (forgetfulness, interrupting, disorganization, frustration under pressure) are regulation issues with a documented neurological basis, not character flaws or effort problems.</li>
+<li>The modern (neurodiversity-informed) framing treats ADHD as a difference in brain wiring with real strengths (creativity, fast associative thinking, hyperfocus, resilience) alongside real challenges — not purely a deficit to be fixed. Both halves are true at once; leaning only on the deficit framing (or only on the strengths framing) misses the picture.</li>
+</ul>
+<hr />
+<h2 id="glossary">Glossary<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#glossary')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p>Quick reference for terms and acronyms that show up in ADHD material and clinical reports.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Executive function (EF)</strong></td>
+<td>The set of mental skills that manage attention, working memory, planning, organization, task initiation, and self-regulation. ADHD is fundamentally an executive function disorder.</td>
+</tr>
+<tr>
+<td><strong>Inattentive presentation</strong></td>
+<td>ADHD subtype dominated by attention/organization symptoms, minimal hyperactivity. Formerly called "ADD."</td>
+</tr>
+<tr>
+<td><strong>Hyperactive-impulsive presentation</strong></td>
+<td>ADHD subtype dominated by restlessness, impulsivity, interrupting.</td>
+</tr>
+<tr>
+<td><strong>Combined presentation</strong></td>
+<td>Meets criteria for both of the above.</td>
+</tr>
+<tr>
+<td><strong>DSM-5-TR</strong></td>
+<td>The diagnostic manual (Diagnostic and Statistical Manual of Mental Disorders, 5th ed., Text Revision) that defines the formal criteria for ADHD and other conditions.</td>
+</tr>
+<tr>
+<td><strong>CADDRA</strong></td>
+<td>Canadian ADHD Resource Alliance — publishes the clinical practice guidelines most Canadian doctors use.</td>
+</tr>
+<tr>
+<td><strong>Stimulant medication</strong></td>
+<td>First-line ADHD medication class (e.g., Vyvanse, Concerta) that increases dopamine/norepinephrine activity to improve attention regulation.</td>
+</tr>
+<tr>
+<td><strong>Hyperfocus</strong></td>
+<td>The flip side of inattention — intense, hard-to-interrupt focus on something engaging, often at the cost of everything else needing attention.</td>
+</tr>
+<tr>
+<td><strong>Masking</strong></td>
+<td>Consciously or unconsciously compensating for symptoms to appear "normal" — common in people diagnosed later in life, especially women.</td>
+</tr>
+<tr>
+<td><strong>Comorbid</strong></td>
+<td>Occurring alongside — e.g., anxiety or depression symptoms that show up together with ADHD, sometimes as a downstream effect of years of unmanaged symptoms rather than a separate root cause.</td>
+</tr>
+<tr>
+<td><strong>ADHD coaching</strong></td>
+<td>Practical, skills-based support (planning, systems, follow-through) — distinct from therapy, more like structured accountability.</td>
+</tr>
+<tr>
+<td><strong>Rejection sensitive dysphoria (RSD)</strong></td>
+<td>An intense, often disproportionate emotional response to real or perceived criticism/rejection — not a formal DSM diagnosis, but a widely recognized ADHD-associated trait. Estimated to affect roughly 50-70% of people with ADHD to some degree.</td>
+</tr>
+<tr>
+<td><strong>ADHD burnout</strong></td>
+<td>A state of mental/physical exhaustion from sustained overcompensation (masking, pushing through executive dysfunction) — the ADHD-specific version of "hitting the wall." Recovery requires stepping back, not pushing through.</td>
+</tr>
+<tr>
+<td><strong>Neurodiversity</strong></td>
+<td>The framing that brain variations like ADHD, autism, and dyslexia are natural differences in cognition rather than defects — used alongside (not instead of) acknowledging real functional challenges.</td>
+</tr>
+<tr>
+<td><strong>Self-advocacy</strong></td>
+<td>Actively communicating one's own needs, limits, and working style rather than masking or staying silent — treated in modern ADHD guidance as a core coping skill, not an imposition.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-adult-adhd-inattentive-presentation-the-basics">1. Adult ADHD, Inattentive Presentation: The Basics<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#1-adult-adhd-inattentive-presentation-the-basics')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p>ADHD in adults is frequently missed, especially the inattentive presentation, because it lacks the visible hyperactivity that drives most childhood referrals. A common pattern in adults diagnosed later in life:</p>
+<ul>
+<li>Symptoms present since childhood (DSM-5-TR requires onset before age 12) but never flagged, often because the person was a "good enough" student, was in a structured environment (boarding school, strict household), or masked well.</li>
+<li>Clinicians describe this as "flying under the radar" — decent grades, no behavioral issues, so nobody looked for attention problems.</li>
+<li>Core inattentive symptoms: difficulty with attention to detail, sustaining attention, listening (appearing not to listen even when present), procrastination, task organization, task follow-through, forgetfulness, distractibility, losing/misplacing things.</li>
+<li>A minority of hyperactive-impulsive traits can still show up even in the "predominantly inattentive" subtype (e.g., fidgeting like doodling, interrupting, finishing others' sentences, or answering before a question is finished).</li>
+<li>Formal diagnosis requires: (1) 5+ inattentive and/or 5+ hyperactive-impulsive symptoms, (2) onset before age 12, (3) symptoms present in multiple settings with clinically significant impact, (4) no better explanation from another condition.</li>
+</ul>
+<p><strong>Why it's often caught later in women specifically:</strong> research and clinical practice both point to under-diagnosis in women and girls, partly because the inattentive presentation is less disruptive to others, and partly due to social conditioning toward masking and compensating. Perimenopause is a well-documented trigger point — declining estrogen affects dopamine regulation, and existing ADHD symptoms (memory, focus, organization) frequently worsen noticeably in the 40s, sometimes prompting a first-ever evaluation.</p>
+<p><strong>Prevalence and diagnostic bias:</strong> childhood diagnosis rates run roughly 3:1 male-to-female, but that ratio narrows to close to 1:1 in adulthood — not because ADHD becomes more common in women later in life, but because it was under-identified in girls to begin with. Controlled studies presenting clinicians with identical symptom vignettes, varying only the child's stated gender, have found clinicians are less likely to flag ADHD or recommend follow-up assessment when the profile is attached to a girl rather than a boy. This is a documented clinician-bias effect on top of the presentation differences described above, not just a difference in how symptoms show up.</p>
+<div class="callout callout-important">
+<p class="callout-label">Important</p>
+<p><strong>Key nuance on cognitive testing:</strong> objective cognitive tests (memory, attention, planning) are <em>not</em> diagnostic for ADHD. Someone can score within normal range or even above average on structured lab-style tasks and still have clinically significant ADHD — the disorder shows up as <em>inconsistency</em> across real-world contexts and over time, not as a uniform deficit. Novel, short, engaging test conditions don't reproduce the boredom/low-stimulation environments where ADHD symptoms are worst.</p>
+</div>
+<p><strong>Common comorbidities to watch for:</strong> mild-to-moderate depression and anxiety symptoms frequently co-occur and should be screened for, but don't necessarily indicate a separate primary disorder — they can be downstream of years of unmanaged ADHD-related friction (missed deadlines, relationship conflict, self-criticism). See Section 4 for a fuller breakdown of mental and physical health comorbidities.</p>
+<hr />
+<h2 id="2-how-it-actually-shows-up-day-to-day">2. How It Actually Shows Up Day-to-Day<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#2-how-it-actually-shows-up-day-to-day')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p>Translating clinical language into lived patterns — useful for recognizing symptoms in the moment rather than in the abstract:</p>
+<ul>
+<li><strong>Hyperactivity doesn't always look physical:</strong> in girls and women, the hyperactive-impulsive component often shows up as hyper-talkative (rapid, excessive talking), hyper-emotional (feelings expressed quickly and intensely), or hyper-social (a compulsive pull toward social interaction or approval-seeking) rather than the stereotypical physical fidgeting/running seen in boys — a mismatch with the textbook picture that contributes to under-recognition.</li>
+<li><strong>Time and task management:</strong> underestimating how long things take, leaving tasks to the last minute even when the cost of doing so is well understood in advance, starting several things and finishing few.</li>
+<li><strong>Attention in conversation:</strong> appearing to not listen, needing things repeated, interrupting or finishing someone's sentence (not out of rudeness — often an attempt to stay engaged or an impulse control issue), zoning out mid-conversation without meaning to.</li>
+<li><strong>Memory:</strong> forgetting future intentions ("I'll do X later" quietly disappears), losing track of physical objects (keys, phone), difficulty holding onto multi-step instructions given verbally.</li>
+<li><strong>Emotional regulation:</strong> frustration escalates faster than intended, especially under sustained-attention demands (e.g., repetitive chores, managing multiple things at once) — this is a documented executive function component of ADHD, not just a personality trait.</li>
+<li><strong>Sleep:</strong> insomnia driven by a mind that doesn't downshift at bedtime is extremely common and bidirectionally worsens ADHD symptoms — poor sleep makes attention and mood regulation harder, and ADHD makes it harder to wind down.</li>
+<li><strong>Self-perception:</strong> many adults with inattentive ADHD describe themselves as "perfectionists" — this can be a compensation strategy (redoing things carefully to catch errors) rather than a separate trait, and it's often exhausting to maintain.</li>
+</ul>
+<hr />
+<h2 id="3-reframing-adhd-strengths-masking-rsd-and-burnout">3. Reframing ADHD: Strengths, Masking, RSD, and Burnout<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#3-reframing-adhd-strengths-masking-rsd-and-burnout')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p>The clinical symptom list (Sections 1-2) is only half the picture. This section covers the parts that don't show up on a diagnostic checklist but shape a lot of the day-to-day experience.</p>
+<p><strong>Strengths that come with the same wiring:</strong> the same traits that cause distraction in boring contexts often produce real advantages in the right context — fast associative thinking (spotting connections others miss), comfort improvising rather than following a rigid script, high energy and enthusiasm that's engaging to be around, and <strong>hyperfocus</strong>: the ability to lock onto something genuinely interesting to the exclusion of everything else. Hyperfocus is a double-edged sword — it can produce excellent, sustained work, but it can also cause someone to lose track of time, meals, or other responsibilities while absorbed in it.</p>
+<p><strong>Masking:</strong> many people, especially those diagnosed as adults, spent years consciously suppressing visible symptoms (fidgeting, blurting things out, losing focus) to appear more "put together" than they felt internally. It's frequently described as exhausting — like holding a beach ball underwater all day. Masking is a major reason ADHD gets missed for decades in high-functioning people: the coping mechanism itself hides the condition it's compensating for.</p>
+<div class="callout callout-important">
+<p class="callout-label">Important</p>
+<p><strong>Rejection sensitive dysphoria (RSD):</strong> a disproportionately intense emotional reaction to criticism, teasing, or perceived rejection — not just "being sensitive," but a documented pattern in ADHD where the emotional system reacts at a volume that doesn't match the actual size of the trigger. It can also show up physically (racing heart, upset stomach, tension) and can drive avoidance of situations where rejection or failure feels possible, even when that avoidance isn't in the person's own interest. Some clinicians now treat <strong>emotional dysregulation</strong> as a fourth core ADHD symptom domain, alongside inattention, hyperactivity, and impulsivity — measured on scales like the Wender-Reimherr Adult Attention Deficit Disorder Scale (WRAADDS) — rather than folding it entirely under RSD.</p>
+</div>
+<div class="callout callout-important">
+<p class="callout-label">Important</p>
+<p><strong>ADHD burnout:</strong> distinct from ordinary tiredness. It results from sustained effort to keep up with demands (including the effort of masking) and shows up as simple tasks suddenly feeling enormous. The right response is stepping back and reducing load, not pushing through — pushing through is usually what caused it.</p>
+</div>
+<p><strong>Myths worth actively discarding:</strong></p>
+<ul>
+<li><em>"Lazy or unmotivated"</em> — inaccurate; the more common pattern is working hard in a system not built for how the person's attention works, not a lack of effort.</li>
+<li><em>"Scatterbrained"</em> — jumping between ideas rapidly is often enthusiasm and fast associative thinking, not disorganization.</li>
+<li><em>"Rude"</em> — interrupting or blunt questions are frequently about processing speed and directness, not disrespect.</li>
+<li><em>"Oversharing"</em> — including extra context or detail is often an active attempt at clarity, not a boundary issue.</li>
+<li><em>"We're all a little ADHD sometimes"</em> — minimizes a condition with real, measurable functional impact; occasional distraction in a neurotypical person isn't the same thing.</li>
+</ul>
+<hr />
+<h2 id="4-comorbidities-what-commonly-travels-with-adhd">4. Comorbidities: What Commonly Travels With ADHD<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#4-comorbidities-what-commonly-travels-with-adhd')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p>Roughly 70-75% of adults with ADHD have at least one other diagnosable condition. A treatment plan that only addresses attention symptoms and ignores this tends to underperform — and some of these conditions get <em>misdiagnosed instead of</em> ADHD, delaying accurate diagnosis for years. Worth knowing what to watch for.</p>
+<p><strong>Mental health comorbidities:</strong></p>
+<ul>
+<li>Anxiety disorders and depression are the most common co-occurring conditions, and can be either independent diagnoses or downstream of years of unmanaged ADHD friction (see Section 1).</li>
+<li>Autism spectrum traits or diagnosis — overlapping executive function and social-processing differences mean the two conditions can mask or compound each other, complicating diagnosis in either direction.</li>
+<li>Eating disorders — impulsivity and emotional dysregulation are shared risk factors, and binge-eating patterns in particular have a documented ADHD link.</li>
+<li>Substance use — self-medicating untreated symptoms (with stimulant-class substances, alcohol, or otherwise) is a recognized risk pathway, which is part of why proper diagnosis and treatment matters.</li>
+<li>PTSD/trauma history — repeated experiences of failure, criticism, or social exclusion, especially before diagnosis, elevate risk.</li>
+<li><strong>Misdiagnosis risk:</strong> ADHD's emotional intensity, impulsivity, and relationship instability are sometimes mistaken for borderline personality disorder or bipolar disorder, particularly in women, when RSD and emotional dysregulation are prominent and ADHD wasn't considered as the underlying explanation first.</li>
+</ul>
+<p><strong>Physical health comorbidities:</strong></p>
+<ul>
+<li>Sleep disorders beyond ordinary insomnia: a naturally delayed circadian rhythm (later internal clock), restless legs syndrome, periodic limb movements, and obstructive sleep apnea all occur at elevated rates and can independently worsen daytime attention on top of ADHD itself.</li>
+<li>Higher reported rates of asthma, obesity, chronic pain conditions (including fibromyalgia), and chronic fatigue syndrome, though the underlying mechanisms are still being studied.</li>
+<li><strong>Hormonal sensitivity:</strong> ADHD symptom severity fluctuates with estrogen levels — symptoms commonly intensify premenstrually, postpartum, and across the perimenopause-to-menopause transition (see Section 5 for how this affects medication).</li>
+</ul>
+<p>A thorough diagnostic workup screens for all of this, not just core attention symptoms — it's a standard part of assessment, not an afterthought.</p>
+<hr />
+<h2 id="5-treatment-landscape-for-general-understanding-not-medical-advice">5. Treatment Landscape (for general understanding, not medical advice)<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#5-treatment-landscape-for-general-understanding-not-medical-advice')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p>This is not a substitute for guidance from a treating physician — it's here so conversations about treatment options are easier to follow.</p>
+<p><strong>Medication</strong> (first-line stimulant options, per CADDRA guidance):</p>
+<ul>
+<li><em>Lisdexamfetamine</em> (brand name Vyvanse) — typical adult starting dose 20-30mg/day, titrated in 10mg increments to a target range of roughly 30-70mg/day depending on response.</li>
+<li><em>Methylphenidate extended-release</em> (brand name Concerta) — typical starting dose 18mg/day, titrated in 18mg increments; adult target range roughly 18-72mg/day.</li>
+<li>Both carry real side effect profiles worth monitoring: appetite suppression, elevated heart rate/blood pressure, and psychiatric effects (anxiety, irritability, insomnia, tics in rare cases). Regular monitoring of blood pressure, heart rate, weight, and appetite is standard practice, especially after dose changes.</li>
+<li>Baseline bloodwork (CBC, electrolytes, B12, TSH) and an EKG are commonly recommended before starting, to rule out other causes of the symptoms (anemia, thyroid dysfunction, etc.) and check cardiac safety.</li>
+</ul>
+<p><strong>Non-stimulant medication options</strong> (used when stimulants aren't tolerated, are contraindicated, or as an add-on):</p>
+<ul>
+<li><em>Atomoxetine</em> (Strattera) — a selective norepinephrine reuptake inhibitor; slower onset (effects build over weeks rather than hours) but a real alternative when stimulants are ruled out.</li>
+<li><em>Guanfacine</em> / <em>clonidine</em> (extended-release) — originally blood pressure medications, used off-label for impulsivity and emotional regulation, sometimes combined with a stimulant rather than used alone.</li>
+<li><em>Bupropion</em> — an antidepressant with off-label use in ADHD, particularly when depression is also present.</li>
+<li>Combination treatment (a stimulant plus a non-stimulant or adjunct medication) is standard practice for some patients, not a sign that first-line treatment failed.</li>
+</ul>
+<p><strong>Hormonal effects on treatment</strong> (relevant given how tightly estrogen and dopamine regulation interact — see Section 4):</p>
+<ul>
+<li>Medication that normally works well can feel less effective in the days before a period, and again through the perimenopause-to-menopause transition. This is a documented pharmacological interaction, not a sign the medication has stopped working or that the person is doing something wrong.</li>
+<li>Some prescribers adjust dosing around the menstrual cycle or the menopause transition — worth raising directly with a prescriber rather than assuming a fixed dose should work identically every day of the month or every year of the transition.</li>
+<li>Pregnancy and breastfeeding: medication decisions here are individualized and should go through a prescriber experienced in reproductive psychiatry. Stopping and continuing medication both carry tradeoffs; there's no universal right answer.</li>
+</ul>
+<p><strong>One practical note:</strong> some jurisdictions require disclosing an ADHD diagnosis or treatment status to driver's licensing authorities (e.g., the UK's DVLA) — worth checking local requirements rather than assuming a diagnosis has no bearing on this.</p>
+<p><strong>Non-medication support:</strong></p>
+<ul>
+<li><em>Supportive psychotherapy</em> tailored to ADHD (distinct from generic talk therapy) — focuses on the specific executive function and self-esteem impacts of living with ADHD.</li>
+<li><em>ADHD coaching</em> — practical, skills-based training in planning, task initiation, and follow-through. Different from therapy; more like structured accountability and systems-building.</li>
+<li><em>Lifestyle fundamentals</em> — regular exercise, consistent meal timing, and sleep hygiene are not just "nice to have," they're specifically called out in clinical guidance as materially affecting symptom severity.</li>
+</ul>
+<p><strong>Reference body:</strong> CADDRA (<a href="https://www.caddra.ca">caddra.ca</a>) publishes the clinical practice guidelines most Canadian clinicians work from.</p>
+<hr />
+<h2 id="6-executive-function-strategies-practical-not-theoretical">6. Executive Function Strategies (practical, not theoretical)<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#6-executive-function-strategies-practical-not-theoretical')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p>Concrete tactics worth recognizing and supporting, since they're often more useful in the moment than general encouragement:</p>
+<ul>
+<li><strong>Sleep hygiene specifics:</strong> a consistent wake time (even on weekends) matters more than a fixed bedtime for regulating a delayed internal clock (see Section 4); winding down with low-stimulation activity, dimming lights, and keeping screens out of the last 30-60 minutes before bed directly support next-day attention regulation.</li>
+<li><strong>Environment control:</strong> quiet workspace, noise control (or controlled/predictable background noise if that helps focus), notifications off during focus tasks.</li>
+<li><strong>The alarm/check-in method:</strong> using a timer as a "have I drifted?" check during focus tasks, and as a hyperfocus circuit-breaker (people with ADHD can also over-focus to the exclusion of everything else, not just under-focus).</li>
+<li><strong>Closing the loop on conversations:</strong> explicitly confirming what was agreed/understood at the end of a conversation, since inattentive listening can cause real information loss even when someone seems present.</li>
+<li><strong>Breaking tasks down + explicit deadlines</strong> rather than one large open-ended task.</li>
+<li><strong>"STOP, SAY IT, SEE IT"</strong> — a memory-anchoring technique: when forming an intention (e.g., "I'm putting my keys here," "I need to stop for milk"), consciously pause, state the intention out loud or silently, and visualize doing it. This interrupts the "autopilot" that causes memory slips, and can be paired with written reminders for redundancy.</li>
+<li><strong>Designated homes for frequently lost objects</strong> (keys, phone, wallet) — removes a recurring decision point.</li>
+<li><strong>Scheduled buffer time</strong> for catching up, rather than assuming tasks will take the estimated time.</li>
+<li><strong>Written/recorded checklists</strong> over relying on verbal instructions or memory alone.</li>
+</ul>
+<hr />
+<h2 id="7-talking-about-it-constructively">7. Talking About It Constructively<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#7-talking-about-it-constructively')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p>Notes on how to engage productively when ADHD comes up in conversation, without minimizing or over-clinicalizing it:</p>
+<ul>
+<li>Treat inattentiveness, forgetfulness, or interruptions as symptoms with a documented neurological basis, not as character flaws or lack of care. This reframing matters both for how it's discussed and for reducing the shame spiral that often accompanies ADHD.</li>
+<li>Perfectionism and over-preparation are frequently <em>compensatory strategies</em>, not separate quirks — worth recognizing rather than pushing back on as "unnecessary."</li>
+<li>Executive dysfunction under stress (frustration, snapping, disengagement mid-task) is a regulation issue, not a motivation issue. The useful question in the moment is usually "what would reduce the load right now" rather than "why can't you just."</li>
+<li>Progress is inconsistent by nature — a good day doesn't invalidate a bad one, and a bad day doesn't undo the good days. Objective testing performing "fine" doesn't mean the lived symptoms aren't real (see Section 1).</li>
+<li>Concrete, low-effort support tends to land better than general encouragement: e.g., helping externalize a decision, taking a task off the plate entirely rather than reminding about it, or building a shared system (shared calendar, checklist) rather than relying on memory from either side.</li>
+<li>Watch for RSD in the moment: a reaction that seems disproportionate to the trigger is often RSD, not an overreaction to be argued with. De-escalating the moment matters more than litigating whether the reaction was "fair."</li>
+<li>Self-advocacy (someone stating their own needs and working style directly) is a coping skill, not a complaint — worth being received as useful information rather than something to be talked out of.</li>
+<li>In many jurisdictions, a formal ADHD diagnosis can qualify someone for reasonable adjustments at school or work under disability law (e.g., extended time, written instructions, flexible deadlines) — this is a legal entitlement in many places, not a favor, if the topic of accommodations comes up.</li>
+</ul>
+<hr />
+<h2 id="8-reading-list-resources">8. Reading List &amp; Resources<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#8-reading-list-resources')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p><strong>Books:</strong></p>
+<ul>
+<li>Barkley, R. A., &amp; Benton, C. M. (2022). <em>Taking Charge of Adult ADHD: Proven Strategies to Succeed at Work, at Home, and in Relationships</em> (2nd ed.). The Guilford Press.</li>
+<li>Hallowell, E. M., &amp; Ratey, J. J. <em>Delivered from Distraction: Getting the Most out of Life with Attention Deficit Disorder.</em></li>
+<li>Hallowell, E. M., &amp; Ratey, J. J. <em>ADHD 2.0: New Science and Essential Strategies for Thriving with Distraction — from Childhood through Adulthood.</em></li>
+<li>Kelly, K., &amp; Ramundo, P. <em>You Mean I'm Not Lazy, Stupid, or Crazy?</em></li>
+<li>Strong, J., &amp; MacHendrie, C. (2024). <em>ADHD For Dummies</em> (2nd ed.). Wiley. (Ch. 7, "Understanding ADHD" — strengths-based framing, masking, RSD, burnout, myths.)</li>
+<li>Steer, J. (Ed.). (2021). <em>Understanding ADHD in Girls and Women</em>. Jessica Kingsley Publishers. (Gender-specific presentation and diagnostic bias, comorbidities, detailed medication and hormonal-treatment info, coaching, first-person accounts.)</li>
+</ul>
+<p><strong>Websites / organizations:</strong></p>
+<ul>
+<li>Canadian ADHD Resource Alliance (CADDRA) — <a href="https://www.caddra.ca">caddra.ca</a> — clinical guidelines and a broader <a href="https://caddac.ca/wp-content/uploads/Reading-list-for-adults-with-ADHD.pdf">adult reading list (PDF)</a></li>
+<li>CHADD (Children and Adults with ADHD) — <a href="https://chadd.org">chadd.org</a></li>
+<li>TotallyADD — <a href="https://totallyadd.com">totallyadd.com</a></li>
+<li>ADDA Virtual Support Groups for Adults — <a href="https://add.org/adda-virtual-programs">add.org/adda-virtual-programs</a></li>
+<li>How to ADHD (YouTube) — <a href="https://www.youtube.com/@HowtoADHD">youtube.com/@HowtoADHD</a></li>
+<li>TED Talk, "ADHD as a Difference in Cognition, Not a Disorder" — <a href="https://www.youtube.com/watch?v=uU6o2_UFSEY">youtube.com/watch?v=uU6o2_UFSEY</a></li>
+</ul>
+<p><strong>Podcasts:</strong></p>
+<ul>
+<li>The Faster Than Normal Podcast — <a href="https://fasterthannormal.com">fasterthannormal.com</a></li>
+</ul>
+<p><strong>Assessment tools referenced in clinical practice</strong> (useful to recognize if they come up):</p>
+<ul>
+<li>ASRS (Adult ADHD Self-Report Scale, WHO) — 6-item screener.</li>
+<li>DIVA 5.0 — structured diagnostic interview for adult ADHD.</li>
+<li>CAARS-2 — self/informant report on ADHD symptom domains.</li>
+<li>BRIEF2A — standardized measure of executive function across categories like inhibition, working memory, planning/organization, emotional control.</li>
+</ul>
+<hr />
+<h2 id="9-input-log">9. Input Log<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#9-input-log')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
+<p>Running log of sources fed into this guide, newest first. Add each new entry at the top, then fold the actual substance into the relevant section above.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Source (type)</th>
+<th>One-line takeaway</th>
+<th>Synthesized into</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-07-19</td>
+<td><em>Understanding ADHD in Girls and Women</em>, ed. Joanne Steer (Jessica Kingsley Publishers, 2021)</td>
+<td>Gender-specific presentation and diagnostic bias, mental/physical health comorbidities, detailed medication and hormonal-treatment info, coaching, self-advocacy/legal rights</td>
+<td>Section 1, Section 2, Section 3, Section 4 (new), Section 5, Section 6, Section 7, Section 8</td>
+</tr>
+<tr>
+<td>2026-07-19</td>
+<td><em>ADHD For Dummies</em>, 2nd ed. (Strong &amp; MacHendrie, Wiley) — Ch. 7 "Understanding ADHD"</td>
+<td>Strengths-based/neurodiversity framing, masking, RSD, ADHD burnout, self-advocacy, and common myths</td>
+<td>Start Here, Glossary, Section 3, Section 7, Section 8</td>
+</tr>
+<tr>
+<td>2026-07-19</td>
+<td>Diagnostic + cognitive testing report</td>
+<td>Established baseline understanding of inattentive-presentation ADHD, treatment options, and executive function strategies</td>
+<td>Sections 1-6</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</div>
+<script>
+document.querySelectorAll('.toc a').forEach(function (a) {
+  a.addEventListener('click', function () { document.body.classList.remove('toc-open'); });
+});
+</script>
+</body>
+</html>
