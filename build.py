@@ -289,6 +289,45 @@ a { color: hsl(var(--link)); text-decoration: underline; text-decoration-color: 
 a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-hover)); }
 .subtitle { color: hsl(var(--muted-foreground)); font-size: 0.95rem; margin-bottom: 2rem; }
 
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 1.5rem 1rem;
+  margin: 1rem 0 1.75rem;
+}
+.book-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+.book-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  border-radius: calc(var(--radius) - 2px);
+  box-shadow: 0 1px 3px hsl(0 0% 0% / 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.book-card:hover img {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px hsl(0 0% 0% / 0.2);
+}
+.book-title {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.book-author {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  margin-top: 0.15rem;
+  line-height: 1.3;
+}
+
 /* Callouts — Apple Notes-style highlight: tinted background + matching
    tinted foreground text, not just a bordered quote. */
 .callout {
@@ -369,9 +408,38 @@ def convert_callouts(text: str) -> str:
     return pattern.sub(repl, text)
 
 
+def convert_book_grid(text: str) -> str:
+    """Turn a ':::book-grid ... :::' fence into a grid of cover-thumbnail
+    cards linking out to Amazon.ca. Each line inside is pipe-delimited:
+    Title | Author/citation | Open Library cover ID | Amazon.ca URL
+    """
+
+    def repl(match):
+        lines = [l.strip() for l in match.group(1).strip().splitlines() if l.strip()]
+        cards = []
+        for line in lines:
+            parts = [p.strip() for p in line.split("|")]
+            if len(parts) != 4:
+                continue
+            title, author, cover_id, url = parts
+            img = f"https://covers.openlibrary.org/b/id/{cover_id}-M.jpg"
+            cards.append(
+                f'<a class="book-card" href="{url}" target="_blank" rel="noopener noreferrer">'
+                f'<img src="{img}" alt="Cover of {title}" loading="lazy">'
+                f'<span class="book-title">{title}</span>'
+                f'<span class="book-author">{author}</span>'
+                f"</a>"
+            )
+        return '\n<div class="book-grid">\n' + "\n".join(cards) + "\n</div>\n"
+
+    pattern = re.compile(r":::book-grid\n(.*?)\n:::", re.DOTALL)
+    return pattern.sub(repl, text)
+
+
 def build():
     src_text = SRC.read_text(encoding="utf-8")
     src_text = convert_callouts(src_text)
+    src_text = convert_book_grid(src_text)
 
     # Split off the H1 title + intro line so we can render the rest as the
     # scrollable body, and collect H2s for the sidebar TOC.

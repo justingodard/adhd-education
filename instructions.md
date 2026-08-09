@@ -18,7 +18,8 @@ Working rules for maintaining `adhd-education-guide.md`. Not for public consumpt
 4. **Every source gets logged in the Input Log**, no exceptions going forward: date, source type/title (with link if it has one), one-line takeaway, which section(s) it went into. The log is newest-first — insert the new row at the top of the table, not the bottom.
 5. If the source is a book/article/link worth revisiting directly, add it to the Reading List section too.
 6. **Any URL mentioned anywhere in the guide gets hyperlinked** — `[link text](https://example.com)`, never a bare/plaintext URL.
-6. Regenerate `index.html` by running `python3 build.py` from the repo root — it converts `adhd-education-guide.md` into a styled static HTML file. `index.html` is the intended reading surface; the markdown file stays the source of truth. Never hand-edit `index.html` directly.
+7. Regenerate `index.html` by running `python3 build.py` from the repo root — it converts `adhd-education-guide.md` into a styled static HTML file. `index.html` is the intended reading surface; the markdown file stays the source of truth. Never hand-edit `index.html` directly.
+8. **Don't imply something is discussed in the guide when it's only named in a list.** If a source mentions a term/tool/instrument that isn't actually woven into the numbered sections' prose, it's a definition, not discussion — it belongs in the Glossary (plainly labeled as coming from source material), not in a "referenced in this guide" list under Reading List. Reading List is for things worth going to read/watch/listen to directly (books, sites, podcasts); it's not a catch-all for terminology.
 
 ## Callouts
 

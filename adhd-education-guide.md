@@ -41,6 +41,14 @@ Quick reference for terms and acronyms that show up in ADHD material and clinica
 | **ADHD burnout**                        | A state of mental/physical exhaustion from sustained overcompensation (masking, pushing through executive dysfunction) — the ADHD-specific version of "hitting the wall." Recovery requires stepping back, not pushing through.                    |
 | **Neurodiversity**                      | The framing that brain variations like ADHD, autism, and dyslexia are natural differences in cognition rather than defects — used alongside (not instead of) acknowledging real functional challenges.                                             |
 | **Self-advocacy**                       | Actively communicating one's own needs, limits, and working style rather than masking or staying silent — treated in modern ADHD guidance as a core coping skill, not an imposition.                                                               |
+| **Time blindness**                      | Difficulty accurately perceiving how much time has passed or how long a task will take — the mechanism behind chronic lateness and underestimating task duration, not a lack of trying to plan well.                                              |
+| **Task initiation paralysis**           | Knowing exactly what needs to be done, with no confusion about the steps, but being unable to start — distinct from procrastination in that low motivation or interest isn't the blocker; starting itself is.                                      |
+| **Symptom-response-response cycle**     | A recurring pattern in ADHD-affected relationships: an ADHD symptom triggers a partner's response, which triggers a further response, and the escalation (not the original symptom) causes most of the damage. See Section 8.                      |
+| **Learning conversation**               | A structured listening technique for recurring disagreements — one partner speaks briefly, the other reflects it back in their own words before responding, aiming for mutual understanding rather than an immediate solution. See Section 8.       |
+| **ASRS**                                | The World Health Organization's Adult ADHD Self-Report Scale — a 6-item self-report screener, not a standalone diagnostic tool. Mentioned in source material on assessment, not otherwise discussed in this guide.                                 |
+| **DIVA-5**                              | A structured diagnostic interview clinicians use to assess adult ADHD against DSM-5 criteria. Mentioned in source material on assessment, not otherwise discussed in this guide.                                                                    |
+| **CAARS-2**                             | Conners' Adult ADHD Rating Scales — a self/informant-report questionnaire covering ADHD symptom domains. Mentioned in source material on assessment, not otherwise discussed in this guide.                                                         |
+| **BRIEF2A**                             | A standardized adult executive function questionnaire, covering categories like inhibition, working memory, and planning/organization. Mentioned in source material on assessment, not otherwise discussed in this guide.                           |
 
 
 ---
@@ -76,11 +84,14 @@ ADHD in adults is frequently missed, especially the inattentive presentation, be
 Translating clinical language into lived patterns — useful for recognizing symptoms in the moment rather than in the abstract:
 
 - **Hyperactivity doesn't always look physical:** in girls and women, the hyperactive-impulsive component often shows up as hyper-talkative (rapid, excessive talking), hyper-emotional (feelings expressed quickly and intensely), or hyper-social (a compulsive pull toward social interaction or approval-seeking) rather than the stereotypical physical fidgeting/running seen in boys — a mismatch with the textbook picture that contributes to under-recognition.
-- **Time and task management:** underestimating how long things take, leaving tasks to the last minute even when the cost of doing so is well understood in advance, starting several things and finishing few.
+- **Time and task management:** underestimating how long things take (**time blindness**), leaving tasks to the last minute even when the cost of doing so is well understood in advance, starting several things and finishing few, and clutter or unfinished projects accumulating (cupboards left open, half-done tasks) as a visible side effect rather than a sign of not caring.
 - **Attention in conversation:** appearing to not listen, needing things repeated, interrupting or finishing someone's sentence (not out of rudeness — often an attempt to stay engaged or an impulse control issue), zoning out mid-conversation without meaning to.
-- **Memory:** forgetting future intentions ("I'll do X later" quietly disappears), losing track of physical objects (keys, phone), difficulty holding onto multi-step instructions given verbally.
+- **Memory:** forgetting future intentions ("I'll do X later" quietly disappears), losing track of physical objects (keys, phone), difficulty holding onto multi-step instructions given verbally, and a kind of task "object permanence" problem — a task becomes mentally invisible once it's out of sight (e.g., a bill goes unpaid once the paperwork is filed away, not from neglect but because nothing is left visually cueing it).
+- **Fidgeting and stimulation-seeking:** small physical behaviors — hair playing, pen tapping, skin picking, needing background music or phone use while doing other tasks — function as the brain seeking dopamine/stimulation to sustain attention, not idle habits or lack of discipline.
+- **Impulse control (more prominent in hyperactive-impulsive and combined presentations, but can appear in any presentation):** low tolerance for delay (frustration waiting in lines or on slow processes), impulsive spending or sudden decisions, and externalized emotional reactions — visible frustration or anger escalating quickly — rather than an internalized version of the same distress.
 - **Emotional regulation:** frustration escalates faster than intended, especially under sustained-attention demands (e.g., repetitive chores, managing multiple things at once) — this is a documented executive function component of ADHD, not just a personality trait.
 - **Sleep:** insomnia driven by a mind that doesn't downshift at bedtime is extremely common and bidirectionally worsens ADHD symptoms — poor sleep makes attention and mood regulation harder, and ADHD makes it harder to wind down.
+- **Sensory sensitivity:** heightened reactivity to noise, light, or texture shows up in some (not all) people with ADHD. It's not a core diagnostic symptom, but it can tip an environment from tolerable to overwhelming/distracting faster than it would for someone without ADHD — and the same sensitivity can go the other way, making vivid colors, music, or textures a source of real enjoyment rather than only a problem.
 - **Self-perception:** many adults with inattentive ADHD describe themselves as "perfectionists" — this can be a compensation strategy (redoing things carefully to catch errors) rather than a separate trait, and it's often exhausting to maintain.
 
 ---
@@ -93,7 +104,7 @@ The clinical symptom list (Sections 1-2) is only half the picture. This section 
 
 **Strengths that come with the same wiring:** the same traits that cause distraction in boring contexts often produce real advantages in the right context — fast associative thinking (spotting connections others miss), comfort improvising rather than following a rigid script, high energy and enthusiasm that's engaging to be around, and **hyperfocus**: the ability to lock onto something genuinely interesting to the exclusion of everything else. Hyperfocus is a double-edged sword — it can produce excellent, sustained work, but it can also cause someone to lose track of time, meals, or other responsibilities while absorbed in it.
 
-**Masking:** many people, especially those diagnosed as adults, spent years consciously suppressing visible symptoms (fidgeting, blurting things out, losing focus) to appear more "put together" than they felt internally. It's frequently described as exhausting — like holding a beach ball underwater all day. Masking is a major reason ADHD gets missed for decades in high-functioning people: the coping mechanism itself hides the condition it's compensating for.
+**Masking:** many people, especially those diagnosed as adults, spent years consciously suppressing visible symptoms (fidgeting, blurting things out, losing focus) to appear more "put together" than they felt internally. It's frequently described as exhausting — like holding a beach ball underwater all day. Masking is a major reason ADHD gets missed for decades in high-functioning people: the coping mechanism itself hides the condition it's compensating for. Sustained masking, combined with the ordinary friction of operating in environments and systems (school, workplace norms, standardized processes) not built around how an ADHD brain works, is increasingly described as a source of chronic stress in its own right — repeated criticism, misunderstanding, or feeling perpetually "out of step" can accumulate into real, lasting strain, not just day-to-day annoyance.
 
 :::important
 **Rejection sensitive dysphoria (RSD):** a disproportionately intense emotional reaction to criticism, teasing, or perceived rejection — not just "being sensitive," but a documented pattern in ADHD where the emotional system reacts at a volume that doesn't match the actual size of the trigger. It can also show up physically (racing heart, upset stomach, tension) and can drive avoidance of situations where rejection or failure feels possible, even when that avoidance isn't in the person's own interest. Some clinicians now treat **emotional dysregulation** as a fourth core ADHD symptom domain, alongside inattention, hyperactivity, and impulsivity — measured on scales like the Wender-Reimherr Adult Attention Deficit Disorder Scale (WRAADDS) — rather than folding it entirely under RSD.
@@ -186,11 +197,13 @@ Concrete tactics worth recognizing and supporting, since they're often more usef
 - **Environment control:** quiet workspace, noise control (or controlled/predictable background noise if that helps focus), notifications off during focus tasks.
 - **The alarm/check-in method:** using a timer as a "have I drifted?" check during focus tasks, and as a hyperfocus circuit-breaker (people with ADHD can also over-focus to the exclusion of everything else, not just under-focus).
 - **Closing the loop on conversations:** explicitly confirming what was agreed/understood at the end of a conversation, since inattentive listening can cause real information loss even when someone seems present.
-- **Breaking tasks down + explicit deadlines** rather than one large open-ended task.
+- **Breaking tasks down + explicit deadlines** rather than one large open-ended task — this directly targets **task initiation paralysis** (knowing what needs doing but being unable to start), which responds better to a smaller, concrete first step than to more motivation or willpower.
+- **Keeping tasks visible:** since an out-of-sight task tends to become an out-of-mind task (see Section 2), leaving bills, forms, or reminders somewhere visible rather than filed away "to deal with later" reduces the odds they're forgotten entirely.
 - **"STOP, SAY IT, SEE IT"** — a memory-anchoring technique: when forming an intention (e.g., "I'm putting my keys here," "I need to stop for milk"), consciously pause, state the intention out loud or silently, and visualize doing it. This interrupts the "autopilot" that causes memory slips, and can be paired with written reminders for redundancy.
 - **Designated homes for frequently lost objects** (keys, phone, wallet) — removes a recurring decision point.
 - **Scheduled buffer time** for catching up, rather than assuming tasks will take the estimated time.
 - **Written/recorded checklists** over relying on verbal instructions or memory alone.
+- **Mindfulness/meditation as a wellness practice, not a fix:** some people with ADHD find a regular mindfulness or meditation practice genuinely useful for settling an active mind; others find traditional seated meditation doesn't click at all. Neither outcome means anything is being done "wrong" — it's a personal-fit tool to try alongside (not instead of) the strategies above, not a replacement for medication or coaching where those are indicated.
 
 ---
 
@@ -213,16 +226,55 @@ Notes on how to engage productively when ADHD comes up in conversation, without 
 
 
 
-## 8. Reading List & Resources
+## 8. ADHD's Impact on Long-Term Relationships
+
+When one partner has ADHD, couples tend to develop a small number of highly predictable dynamics: a symptom triggers a response, which triggers a further response, and it's usually the escalation — not the original symptom — that does the lasting damage. Naming this pattern explicitly, rather than assigning blame to either partner, is the most useful first step in breaking it.
+
+**The core mechanic — symptom, response, response.** An untreated ADHD symptom (distraction, forgetting, disorganization) is often read by the other partner as a statement about the relationship itself ("he doesn't love me," "she doesn't respect me") rather than what it usually is: an attention-regulation issue. The hurt that follows, and the defensiveness or withdrawal that responds to that hurt, is what compounds into a lasting cycle. Addressing only the "response" side — arguing about fairness or intent — rarely resolves anything if the underlying symptom stays untreated.
+
+:::important
+**Hyperfocus courtship dropping off is a documented pattern, not fading love.** It's common for a partner with ADHD to become intensely attentive during courtship — driven by the novelty and stimulation of a new relationship — and for that intensity to drop off, sometimes abruptly, once the relationship settles into routine (often noticeably around a wedding or the first year of living together). This is frequently misread by the other partner as rejection or loss of interest. It reflects how novelty-driven attention works in ADHD, and the shift tends to catch both partners off guard, since neither one expected it.
+:::
+
+**Recurring destructive patterns worth recognizing:**
+
+- **The parent-child dynamic.** One partner (usually the non-ADHD one) gradually takes over more responsibility because the ADHD partner's follow-through is inconsistent. The ADHD partner comes to be seen as "reliably unreliable" and stops getting credit even for what does get done, which further saps motivation. Outsiders often read the ADHD partner as easygoing and the other as uptight, which reinforces the imbalance rather than correcting it.
+- **Household-labor imbalance ("chore wars").** ADHD makes initiating and sustaining low-stimulation tasks genuinely harder, so chores are an easy first casualty. But for the partner absorbing the slack, an uneven division of labor becomes a stand-in for a bigger question — does my partner respect this household and me? Nagging is the most common response, and on its own doesn't fix the underlying symptom.
+- **The blame game.** Once resentment sets in, both partners tend to attribute the relationship's problems entirely to the other. This is corrosive specifically because it removes any incentive to look at one's own contribution. It helps to deliberately separate the person from the symptom (distractibility, disorganization) and from the response to it (nagging, anger, withdrawal), so neither side feels wholly blamed.
+- **Pursuit and escape.** A partner who feels ignored often escalates efforts to get attention — reminders, emotional intensity, monitoring. The ADHD partner, feeling cornered or ashamed, tends to retreat further into avoidance, busyness, or denial. Each response intensifies the other.
+- **Erosion of trust and self-image on both sides.** It's a common assumption that only the non-ADHD partner ends up feeling unloved in a struggling relationship. Survey research on this dynamic found ADHD partners rate feeling unloved and unimportant at least as high as their partners do — they simply tend not to say so.
+- **Strain on the sexual relationship.** Distraction during intimacy, resentment carried over from other conflicts, and difficulty scheduling around a partner's inconsistency all commonly contribute. Addressing the underlying symptoms and relationship patterns typically has to come before the sexual relationship recovers, not after.
+- **Denial that ADHD is a real, relevant factor.** One of the most common obstacles to any of the above improving. Research cited in this material puts the divorce rate for a person with ADHD at roughly double the general population's, with one study finding 58% of relationships involving a partner with ADHD meet criteria for clinically significant dysfunction — about twice the general-population rate. These figures describe a pattern worth taking seriously, not a fixed outcome.
+
+**Four "obstacle emotions" worth naming before anything else can improve:** fear of failure (common in the ADHD partner, who has often internalized years of criticism and expects to fail again), chronic anger (common on both sides — better treated as a signal that something in the relationship's structure needs to change than as the problem itself), denial, and hopelessness. Left unaddressed, any one of these can block every other strategy below from working.
+
+**What helps, condensed:**
+
+- **Empathy in both directions.** The ADHD partner typically underestimates how much their symptoms have affected their partner's daily life. The non-ADHD partner typically underestimates how much shame, fear of failure, and sense of being "different" the ADHD partner carries internally.
+- **Real treatment for the ADHD partner, and real support — not just patience — for the other partner.** Living with a partner's untreated ADHD is a documented source of chronic stress in its own right and deserves its own attention (therapy, stress management, physical health), rather than being treated as secondary to "fixing" the ADHD partner.
+- **Learning conversations** for recurring disagreements: one partner speaks briefly, the other reflects back what they heard in their own words before responding (not just repeating it), and only once the first partner confirms they were understood does the second partner get a turn. The goal is mutual understanding, not solving the problem within that same conversation.
+- **Personal boundaries instead of trying to control the other person.** A boundary here means a value or behavior a person needs in order to be who they want to be, regardless of the other partner's choices — it's about what you will do, not a demand on what the other person must do.
+- **Deliberate, scheduled novelty.** Simply spending time together doesn't reliably rebuild a strained connection, but doing something new and mutually engaging together does, and relatively quickly, according to relationship research cited in this material. Waiting to "feel like it" before reintroducing shared fun usually means it never happens.
+
+This section draws on *The ADHD Effect on Marriage* (see Reading List below) — worth reading directly if this pattern sounds familiar and a fuller framework would help.
+
+---
+
+
+
+## 9. Reading List & Resources
 
 **Books:**
 
-- Barkley, R. A., & Benton, C. M. (2022). *Taking Charge of Adult ADHD: Proven Strategies to Succeed at Work, at Home, and in Relationships* (2nd ed.). The Guilford Press.
-- Hallowell, E. M., & Ratey, J. J. *Delivered from Distraction: Getting the Most out of Life with Attention Deficit Disorder.*
-- Hallowell, E. M., & Ratey, J. J. *ADHD 2.0: New Science and Essential Strategies for Thriving with Distraction — from Childhood through Adulthood.*
-- Kelly, K., & Ramundo, P. *You Mean I'm Not Lazy, Stupid, or Crazy?*
-- Strong, J., & MacHendrie, C. (2024). *ADHD For Dummies* (2nd ed.). Wiley. (Ch. 7, "Understanding ADHD" — strengths-based framing, masking, RSD, burnout, myths.)
-- Steer, J. (Ed.). (2021). *Understanding ADHD in Girls and Women*. Jessica Kingsley Publishers. (Gender-specific presentation and diagnostic bias, comorbidities, detailed medication and hormonal-treatment info, coaching, first-person accounts.)
+:::book-grid
+Taking Charge of Adult ADHD: Proven Strategies to Succeed at Work, at Home, and in Relationships (2nd ed.) | Barkley, R. A., & Benton, C. M. (2022). The Guilford Press. | 12382563 | https://www.amazon.ca/Taking-Charge-Adult-Adhd-Second/dp/1462546854
+Delivered from Distraction: Getting the Most out of Life with Attention Deficit Disorder | Hallowell, E. M., & Ratey, J. J. | 210103 | https://www.amazon.ca/Delivered-Distraction-Getting-Attention-Disorder/dp/0345442318
+ADHD 2.0: New Science and Essential Strategies for Thriving with Distraction — from Childhood through Adulthood | Hallowell, E. M., & Ratey, J. J. | 10585093 | https://www.amazon.ca/ADHD-2-0-Essential-Strategies-Distraction/dp/0399178732
+You Mean I'm Not Lazy, Stupid, or Crazy?! | Kelly, K., & Ramundo, P. | 474420 | https://www.amazon.ca/You-Mean-Lazy-Stupid-Crazy/dp/0743264487
+ADHD For Dummies (2nd ed.) | Strong, J., & MacHendrie, C. (2024). Wiley. Ch. 7, "Understanding ADHD" | 15164095 | https://www.amazon.ca/ADHD-Dummies-Jeff-Strong/dp/1394219083
+Understanding ADHD in Girls and Women | Steer, J. (Ed.). (2021). Jessica Kingsley Publishers. | 13668643 | https://www.amazon.ca/dp/1787754006
+The ADHD Effect on Marriage: Understand and Rebuild Your Relationship in Six Steps | Orlov, M. (2010). Specialty Press. | 6624335 | https://www.amazon.ca/ADHD-Effect-Marriage-Understand-Relationship/dp/1886941971
+:::
 
 **Websites / organizations:**
 
@@ -232,29 +284,25 @@ Notes on how to engage productively when ADHD comes up in conversation, without 
 - ADDA Virtual Support Groups for Adults — [add.org/adda-virtual-programs](https://add.org/adda-virtual-programs)
 - How to ADHD (YouTube) — [youtube.com/@HowtoADHD](https://www.youtube.com/@HowtoADHD)
 - TED Talk, "ADHD as a Difference in Cognition, Not a Disorder" — [youtube.com/watch?v=uU6o2_UFSEY](https://www.youtube.com/watch?v=uU6o2_UFSEY)
+- ADHD and Marriage (blog/forum companion to the book above, run by Melissa Orlov and Dr. Edward Hallowell) — [adhdmarriage.com](https://www.adhdmarriage.com)
 
 **Podcasts:**
 
 - The Faster Than Normal Podcast — [fasterthannormal.com](https://fasterthannormal.com)
 
-**Assessment tools referenced in clinical practice** (useful to recognize if they come up):
-
-- ASRS (Adult ADHD Self-Report Scale, WHO) — 6-item screener.
-- DIVA 5.0 — structured diagnostic interview for adult ADHD.
-- CAARS-2 — self/informant report on ADHD symptom domains.
-- BRIEF2A — standardized measure of executive function across categories like inhibition, working memory, planning/organization, emotional control.
-
 ---
 
 
 
-## 9. Input Log
+## 10. Input Log
 
 Running log of sources fed into this guide, newest first. Add each new entry at the top, then fold the actual substance into the relevant section above.
 
 
 | Date       | Source (type)                                                                         | One-line takeaway                                                                                                                                                     | Synthesized into                                                |
 | ---------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 2026-07-24 | *The ADHD Effect on Marriage: Understand and Rebuild Your Relationship in Six Steps*, Melissa Orlov (Specialty Press, 2010) | Predictable symptom-response-response patterns in ADHD-affected relationships (parent-child dynamic, chore wars, blame game, pursuit-escape, hyperfocus courtship drop-off) and a six-step framework (empathy, treatment for both partners, learning conversations, boundaries, scheduled novelty) for rebuilding | Glossary, Section 8 (new), Section 9 |
+| 2026-07-20 | *ADHD Trait Overview (Practical Behaviour Examples)* — reference summary table | Concrete daily-behavior examples across all three presentations (time blindness, task object permanence, fidgeting/stimulation-seeking, impulse control) | Glossary, Section 2, Section 6 |
 | 2026-07-19 | *Understanding ADHD in Girls and Women*, ed. Joanne Steer (Jessica Kingsley Publishers, 2021) | Gender-specific presentation and diagnostic bias, mental/physical health comorbidities, detailed medication and hormonal-treatment info, coaching, self-advocacy/legal rights | Section 1, Section 2, Section 3, Section 4 (new), Section 5, Section 6, Section 7, Section 8 |
 | 2026-07-19 | *ADHD For Dummies*, 2nd ed. (Strong & MacHendrie, Wiley) — Ch. 7 "Understanding ADHD" | Strengths-based/neurodiversity framing, masking, RSD, ADHD burnout, self-advocacy, and common myths                                                                       | Start Here, Glossary, Section 3, Section 7, Section 8            |
 | 2026-07-19 | Diagnostic + cognitive testing report                                                 | Established baseline understanding of inattentive-presentation ADHD, treatment options, and executive function strategies                                                | Sections 1-6                                                      |
