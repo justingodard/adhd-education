@@ -411,7 +411,7 @@ def convert_callouts(text: str) -> str:
 def convert_book_grid(text: str) -> str:
     """Turn a ':::book-grid ... :::' fence into a grid of cover-thumbnail
     cards linking out to Amazon.ca. Each line inside is pipe-delimited:
-    Title | Author/citation | Open Library cover ID | Amazon.ca URL
+    Title | Author/citation | Open Library cover ID (or isbn:<ISBN-13>) | Amazon.ca URL
     """
 
     def repl(match):
@@ -422,7 +422,10 @@ def convert_book_grid(text: str) -> str:
             if len(parts) != 4:
                 continue
             title, author, cover_id, url = parts
-            img = f"https://covers.openlibrary.org/b/id/{cover_id}-M.jpg"
+            if cover_id.startswith("isbn:"):
+                img = f"https://covers.openlibrary.org/b/isbn/{cover_id[5:]}-M.jpg"
+            else:
+                img = f"https://covers.openlibrary.org/b/id/{cover_id}-M.jpg"
             cards.append(
                 f'<a class="book-card" href="{url}" target="_blank" rel="noopener noreferrer">'
                 f'<img src="{img}" alt="Cover of {title}" loading="lazy">'
