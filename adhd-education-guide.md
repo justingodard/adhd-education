@@ -2,8 +2,6 @@
 
 A working document that consolidates articles, books, clinical material, and other sources on ADHD into one place, written for someone starting from zero with a focus on inattentive presentation. Each new source gets synthesized into the relevant section below rather than just linked and forgotten.
 
----
-
 ## Start Here: The 5-Minute Version
 
 - ADHD is a neurodevelopmental condition affecting **executive function** — the brain's management system for attention, planning, memory, and self-regulation. It's not a focus problem so much as an *inconsistent regulation of attention* problem: too little focus on boring/routine things, sometimes too much focus (hyperfocus) on engaging things.
@@ -15,14 +13,9 @@ A working document that consolidates articles, books, clinical material, and oth
 - The most useful shift in mindset: symptoms (forgetfulness, interrupting, disorganization, frustration under pressure) are regulation issues with a documented neurological basis, not character flaws or effort problems.
 - The modern (neurodiversity-informed) framing treats ADHD as a difference in brain wiring with real strengths (creativity, fast associative thinking, hyperfocus, resilience) alongside real challenges — not purely a deficit to be fixed. Both halves are true at once; leaning only on the deficit framing (or only on the strengths framing) misses the picture.
 
----
-
-
-
 ## Glossary
 
 Quick reference for terms and acronyms that show up in ADHD material and clinical reports.
-
 
 | Term                                    | Meaning                                                                                                                                                                                                                                            |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -50,11 +43,6 @@ Quick reference for terms and acronyms that show up in ADHD material and clinica
 | **CAARS-2**                             | Conners' Adult ADHD Rating Scales — a self/informant-report questionnaire covering ADHD symptom domains. Mentioned in source material on assessment, not otherwise discussed in this guide.                                                         |
 | **BRIEF2A**                             | A standardized adult executive function questionnaire, covering categories like inhibition, working memory, and planning/organization. Mentioned in source material on assessment, not otherwise discussed in this guide.                           |
 
-
----
-
-
-
 ## 1. Adult ADHD, Inattentive Presentation: The Basics
 
 ADHD in adults is frequently missed, especially the inattentive presentation, because it lacks the visible hyperactivity that drives most childhood referrals. A common pattern in adults diagnosed later in life:
@@ -75,10 +63,6 @@ ADHD in adults is frequently missed, especially the inattentive presentation, be
 
 **Common comorbidities to watch for:** mild-to-moderate depression and anxiety symptoms frequently co-occur and should be screened for, but don't necessarily indicate a separate primary disorder — they can be downstream of years of unmanaged ADHD-related friction (missed deadlines, relationship conflict, self-criticism). See Section 4 for a fuller breakdown of mental and physical health comorbidities.
 
----
-
-
-
 ## 2. How It Actually Shows Up Day-to-Day
 
 Translating clinical language into lived patterns — useful for recognizing symptoms in the moment rather than in the abstract:
@@ -93,10 +77,6 @@ Translating clinical language into lived patterns — useful for recognizing sym
 - **Sleep:** insomnia driven by a mind that doesn't downshift at bedtime is extremely common and bidirectionally worsens ADHD symptoms — poor sleep makes attention and mood regulation harder, and ADHD makes it harder to wind down.
 - **Sensory sensitivity:** heightened reactivity to noise, light, or texture shows up in some (not all) people with ADHD. It's not a core diagnostic symptom, but it can tip an environment from tolerable to overwhelming/distracting faster than it would for someone without ADHD — and the same sensitivity can go the other way, making vivid colors, music, or textures a source of real enjoyment rather than only a problem.
 - **Self-perception:** many adults with inattentive ADHD describe themselves as "perfectionists" — this can be a compensation strategy (redoing things carefully to catch errors) rather than a separate trait, and it's often exhausting to maintain.
-
----
-
-
 
 ## 3. Reframing ADHD: Strengths, Masking, RSD, and Burnout
 
@@ -122,10 +102,6 @@ The clinical symptom list (Sections 1-2) is only half the picture. This section 
 - *"Oversharing"* — including extra context or detail is often an active attempt at clarity, not a boundary issue.
 - *"We're all a little ADHD sometimes"* — minimizes a condition with real, measurable functional impact; occasional distraction in a neurotypical person isn't the same thing.
 
----
-
-
-
 ## 4. Comorbidities: What Commonly Travels With ADHD
 
 Roughly 70-75% of adults with ADHD have at least one other diagnosable condition. A treatment plan that only addresses attention symptoms and ignores this tends to underperform — and some of these conditions get *misdiagnosed instead of* ADHD, delaying accurate diagnosis for years. Worth knowing what to watch for.
@@ -146,10 +122,6 @@ Roughly 70-75% of adults with ADHD have at least one other diagnosable condition
 - **Hormonal sensitivity:** ADHD symptom severity fluctuates with estrogen levels — symptoms commonly intensify premenstrually, postpartum, and across the perimenopause-to-menopause transition (see Section 5 for how this affects medication).
 
 A thorough diagnostic workup screens for all of this, not just core attention symptoms — it's a standard part of assessment, not an afterthought.
-
----
-
-
 
 ## 5. Treatment Landscape (for general understanding, not medical advice)
 
@@ -185,10 +157,6 @@ This is not a substitute for guidance from a treating physician — it's here so
 
 **Reference body:** CADDRA ([caddra.ca](https://www.caddra.ca)) publishes the clinical practice guidelines most Canadian clinicians work from.
 
----
-
-
-
 ## 6. Executive Function Strategies (practical, not theoretical)
 
 Concrete tactics worth recognizing and supporting, since they're often more useful in the moment than general encouragement:
@@ -206,10 +174,6 @@ Concrete tactics worth recognizing and supporting, since they're often more usef
 - **Executive skills as a profile, not a single label:** Dawson and Guare's *Smart but Scattered* framework treats executive skills (getting organized, staying focused, controlling impulses and emotions) as separate, trainable skills, each with its own strengths and weaknesses, rather than one pass/fail trait. Strategies work in three layers: **change the environment** first, **teach the specific skill** directly, then **motivate use** of it. It is written for children aged 4-13, but the same authors' adult version, *The Smart but Scattered Guide to Success*, applies the same profile-and-adjust approach to adults ([publisher contents](https://guilford.com/books/The-Smart-but-Scattered-Guide-to-Success/Dawson-Guare/9781462516964/contents)). Because the framework describes executive skills in general, it is useful whether or not ADHD is the cause.
 - **Mindfulness/meditation as a wellness practice, not a fix:** some people with ADHD find a regular mindfulness or meditation practice genuinely useful for settling an active mind; others find traditional seated meditation doesn't click at all. Neither outcome means anything is being done "wrong" — it's a personal-fit tool to try alongside (not instead of) the strategies above, not a replacement for medication or coaching where those are indicated.
 
----
-
-
-
 ## 7. Talking About It Constructively
 
 Notes on how to engage productively when ADHD comes up in conversation, without minimizing or over-clinicalizing it:
@@ -223,9 +187,19 @@ Notes on how to engage productively when ADHD comes up in conversation, without 
 - Self-advocacy (someone stating their own needs and working style directly) is a coping skill, not a complaint — worth being received as useful information rather than something to be talked out of.
 - In many jurisdictions, a formal ADHD diagnosis can qualify someone for reasonable adjustments at school or work under disability law (e.g., extended time, written instructions, flexible deadlines) — this is a legal entitlement in many places, not a favor, if the topic of accommodations comes up.
 
----
+**Worked examples: everyday triggers.** A "trigger" here means a specific, recurring thing in daily life that sets off a strong reaction. The rule for every example is that the *why* is never the last word: understanding the mechanism explains the reaction, but it doesn't settle what to do about it. Each one therefore has three parts: the mechanism, what the explanation does *not* excuse, and a concrete action. These are written from the perspective of the person having the reaction. The other person could be anyone in the household (a partner, a child, a roommate), and the pattern is the same.
 
+*Why do piles trigger me?*
 
+- **Mechanism:** Clutter and half-finished projects piling up usually isn't carelessness. It's a visible side effect of task-initiation paralysis and "task object permanence" (once something is out of sight, or has sat long enough to become background, it stops registering as an open task; see Section 2). The reaction on the *receiving* side is often bigger than "the room is messy." An uneven load of visible, unfinished stuff tends to stand in for a bigger question ("does the other person respect this household and me?"), which is the household-labor dynamic described in Section 8.
+- **Not an excuse for:** Piles sitting for weeks aren't automatically fine just because there's a mechanism behind them, and upkeep shouldn't default to one person. Naming the mechanism is about targeting the actual problem (visibility and initiation), not lowering the bar on follow-through.
+- **Action:** Out of sight becomes out of mind (Sections 2 and 6), so keep the *few* things that matter visible (open trays or hooks instead of closed drawers for active items) rather than relying on anyone to remember that a pile needs dealing with. When a pile does happen, treat it as a symptom to solve together (a 2-minute reset, not a solo cleanup or a lecture). Per Section 8, separate the person from the symptom from the response: the goal is fixing the visible cue, not scoring who "cares more" about the house.
+
+*Why does it set me off when someone doesn't finish a task?*
+
+- **Mechanism:** Starting several things and finishing few is a named ADHD pattern, not a motivation problem (Sections 1 and 2). The specific mechanism is usually **task initiation paralysis** (knowing exactly what needs doing, with no confusion about the steps, but being unable to start) combined with **time blindness** (underestimating how long the remaining steps will take). Section 7 above is explicit that this is a regulation issue, not a caring issue. The useful question in the moment is "what would reduce the load right now," not "why can't you just finish it."
+- **Not an excuse for:** This doesn't mean tasks don't need to get finished, that I should quietly absorb every unfinished thing myself, or that raising it is unfair. Self-advocacy (stating what's needed) goes both directions, mine included.
+- **Action:** Section 6 gives the concrete lever: task initiation paralysis responds to breaking the remaining work into one small, explicit next step, not to more encouragement or reminders about the whole task. In the moment, the highest-leverage move is to help name that one next step out loud, or to take a sub-piece off the plate entirely, rather than re-explaining the full task or tracking it through memory and nagging. A task taken off the plate outright tends to land better than a reminder.
 
 ## 8. ADHD's Impact on Long-Term Relationships
 
@@ -259,10 +233,6 @@ When one partner has ADHD, couples tend to develop a small number of highly pred
 
 This section draws on *The ADHD Effect on Marriage* (see Reading List below) — worth reading directly if this pattern sounds familiar and a fuller framework would help.
 
----
-
-
-
 ## 9. Reading List & Resources
 
 **Books:**
@@ -292,22 +262,17 @@ Smart but Scattered: The Revolutionary Executive Skills Approach to Helping Kids
 
 - The Faster Than Normal Podcast — [fasterthannormal.com](https://fasterthannormal.com)
 
----
-
-
-
 ## 10. Input Log
 
 Running log of sources fed into this guide, newest first. Add each new entry at the top, then fold the actual substance into the relevant section above.
 
-
 | Date       | Source (type)                                                                         | One-line takeaway                                                                                                                                                     | Synthesized into                                                |
 | ---------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 2026-11-16 | Personal trigger notes (generalized; no individuals identified) | Two recurring household triggers (visible piles, unfinished tasks) worked through as mechanism / not-an-excuse / action, grounded in existing sections | Section 7 |
 | 2026-11-16 | *Smart but Scattered*, Peg Dawson & Richard Guare (Guilford Press; audiobook, unabridged) | Executive skills framework: assess each skill separately, then change the environment, teach the skill, and motivate its use. Logged from the publisher's description and table of contents, not the full text | Section 6, Section 9 |
 | 2026-07-24 | *The ADHD Effect on Marriage: Understand and Rebuild Your Relationship in Six Steps*, Melissa Orlov (Specialty Press, 2010) | Predictable symptom-response-response patterns in ADHD-affected relationships (parent-child dynamic, chore wars, blame game, pursuit-escape, hyperfocus courtship drop-off) and a six-step framework (empathy, treatment for both partners, learning conversations, boundaries, scheduled novelty) for rebuilding | Glossary, Section 8 (new), Section 9 |
 | 2026-07-20 | *ADHD Trait Overview (Practical Behaviour Examples)* — reference summary table | Concrete daily-behavior examples across all three presentations (time blindness, task object permanence, fidgeting/stimulation-seeking, impulse control) | Glossary, Section 2, Section 6 |
 | 2026-07-19 | *Understanding ADHD in Girls and Women*, ed. Joanne Steer (Jessica Kingsley Publishers, 2021) | Gender-specific presentation and diagnostic bias, mental/physical health comorbidities, detailed medication and hormonal-treatment info, coaching, self-advocacy/legal rights | Section 1, Section 2, Section 3, Section 4 (new), Section 5, Section 6, Section 7, Section 8 |
 | 2026-07-19 | *ADHD For Dummies*, 2nd ed. (Strong & MacHendrie, Wiley) — Ch. 7 "Understanding ADHD" | Strengths-based/neurodiversity framing, masking, RSD, ADHD burnout, self-advocacy, and common myths                                                                       | Start Here, Glossary, Section 3, Section 7, Section 8            |
 | 2026-07-19 | Diagnostic + cognitive testing report                                                 | Established baseline understanding of inattentive-presentation ADHD, treatment options, and executive function strategies                                                | Sections 1-6                                                      |
-
 

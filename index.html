@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADHD Education Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <style>
 :root {
   --background: 0 0% 100%;
@@ -15,6 +18,22 @@
   --radius: 0.5rem;
   --link: 217 91% 45%;
   --link-hover: 217 91% 35%;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale: a 1.25 (major third) ratio anchored on a 17px body.
+     Each step is the previous one x1.25, rounded to a clean rem value. */
+  --text-xs: 0.75rem;     /* labels, callout tags, book authors */
+  --text-sm: 0.875rem;    /* tables, captions, book titles */
+  --text-base: 1.0625rem; /* body copy (17px) */
+  --text-lg: 1.25rem;     /* lead paragraph, h3 */
+  --text-xl: 1.75rem;     /* h2 */
+  --text-2xl: clamp(2.125rem, 1.6rem + 2.2vw, 2.75rem); /* h1, fluid */
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.65;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -29,177 +48,109 @@
   }
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: ui-sans-serif, system-ui, -apple-system, "Inter", "Segoe UI", sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  font-feature-settings: "kern", "liga", "calt";
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .layout {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 720px);
-  gap: 3rem;
-  max-width: 1040px;
+  max-width: 46rem;
   margin: 0 auto;
-  padding: 3rem 1.5rem 6rem;
+  padding: 3rem 1.5rem 7rem;
 }
-/* Desktop-default nav (sticky sidebar). The mobile media query below
-   overrides this — it must come AFTER this block in the stylesheet for
-   the override to win the cascade on small screens. */
-.toc-fab { display: none; }
-.toc-backdrop { display: none; }
-nav.toc {
+@media (max-width: 640px) {
+  .layout { padding: 2rem 1.25rem 5rem; }
+  h2 { margin-top: 2.75rem; }
+}
+
+/* Sticky top bar with a native <select> jump control. */
+.topbar {
   position: sticky;
-  top: 2rem;
-  align-self: start;
-  font-size: 0.875rem;
-  border-right: 1px solid hsl(var(--border));
-  padding-right: 1.5rem;
-  max-height: calc(100vh - 4rem);
-  overflow-y: auto;
+  top: 0;
+  z-index: 30;
+  background: hsl(var(--background) / 0.85);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid hsl(var(--border));
 }
-nav.toc .toc-title {
+.topbar-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+}
+.topbar-title {
+  font-size: var(--text-sm);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.75rem;
-  color: hsl(var(--muted-foreground));
-  margin-bottom: 0.75rem;
-}
-nav.toc .toc-close { display: none; }
-nav.toc ul { list-style: none; margin: 0; padding: 0; }
-nav.toc li { margin: 0.35rem 0; }
-nav.toc a {
-  color: hsl(var(--muted-foreground));
+  letter-spacing: -0.01em;
+  color: hsl(var(--foreground));
   text-decoration: none;
-  display: block;
-  padding: 0.15rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-nav.toc a:hover { color: hsl(var(--foreground)); }
-
-@media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; padding: 1.5rem 1.25rem 6rem; gap: 1.5rem; }
-  h1 { font-size: 1.5rem; }
-  h2 { font-size: 1.25rem; }
-
-  /* Collapsed by default. The trigger looks like a shadcn outline button;
-     opening it pops a compact menu directly above the trigger — a jump
-     menu, not a full-screen sheet. */
-  .toc-fab {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    position: fixed;
-    left: 1.1rem;
-    right: 1.1rem;
-    bottom: 1.1rem;
-    width: auto;
-    background: hsl(var(--background));
-    color: hsl(var(--foreground));
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius);
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    box-shadow: 0 2px 10px hsl(0 0% 0% / 0.15);
-    cursor: pointer;
-    z-index: 40;
-  }
-  .toc-fab .chevron {
-    width: 1rem;
-    height: 1rem;
-    flex-shrink: 0;
-    color: hsl(var(--muted-foreground));
-    transition: transform 0.15s ease;
-  }
-  body.toc-open .toc-fab .chevron { transform: rotate(180deg); }
-
-  .toc-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: transparent;
-    pointer-events: none;
-    z-index: 45;
-  }
-  body.toc-open .toc-backdrop { pointer-events: auto; }
-
-  nav.toc {
-    position: fixed;
-    left: 1.1rem;
-    right: 1.1rem;
-    top: auto;
-    bottom: 4.6rem;
-    width: auto;
-    max-height: 55vh;
-    overflow-y: auto;
-    border-right: none;
-    background: hsl(var(--background));
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius);
-    padding: 0.4rem;
-    box-shadow: 0 12px 30px hsl(0 0% 0% / 0.2);
-    transform: translateY(0.5rem) scale(0.97);
-    transform-origin: bottom center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    z-index: 50;
-  }
-  body.toc-open nav.toc {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-  }
-  nav.toc .toc-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.4rem 0.5rem;
-    margin-bottom: 0.15rem;
-  }
-  nav.toc .toc-close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border: none;
-    color: hsl(var(--muted-foreground));
-    width: 1.5rem;
-    height: 1.5rem;
-    font-size: 1rem;
-    line-height: 1;
-    cursor: pointer;
-  }
-  nav.toc li { margin: 0.1rem 0; }
-  nav.toc a {
-    padding: 0.5rem 0.55rem;
-    border-radius: calc(var(--radius) - 2px);
-    font-size: 0.85rem;
-  }
-  nav.toc a:hover { background: hsl(var(--accent)); color: hsl(var(--foreground)); }
+.jump {
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 0.4rem 2rem 0.4rem 0.7rem;
+  max-width: 55%;
+  cursor: pointer;
+  /* Replace the browser's edge-hugging arrow with an inset chevron. The
+     control is still a native <select>, so the OS picker is unchanged. */
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 1rem 1rem;
+}
+@media (max-width: 640px) {
+  .topbar-inner { padding: 0.5rem 1.25rem; }
 }
 
 main { min-width: 0; }
 h1 {
-  font-size: 1.875rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  margin: 0 0 0.5rem;
+  font-size: var(--text-2xl);
+  font-weight: 650;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.035em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+/* The intro paragraph directly under the title reads as a lead. */
+h1 + p {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5rem;
 }
 h2 {
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.028em;
   border-bottom: 1px solid hsl(var(--border));
-  padding-bottom: 0.5rem;
-  margin: 2.5rem 0 1rem;
-  scroll-margin-top: 2rem;
+  padding-bottom: 0.6rem;
+  margin: 3.5rem 0 1.25rem;
+  scroll-margin-top: 4.5rem;
+  text-wrap: balance;
 }
 h2 .heading-copy {
   display: inline-flex;
@@ -226,60 +177,65 @@ h2 .heading-copy:hover { color: hsl(var(--foreground)); }
   h2 .heading-copy { opacity: 0.55; }
 }
 h3 {
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
   font-weight: 600;
-  margin: 1.75rem 0 0.5rem;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.02em;
+  margin: 2.25rem 0 0.5rem;
   scroll-margin-top: 2rem;
 }
-p { margin: 0.9rem 0; }
+p { margin: 1rem 0; }
 p:first-of-type { margin-top: 0.25rem; }
-ul, ol { margin: 0.75rem 0; padding-left: 1.4rem; }
-li { margin: 0.4rem 0; }
-li > ul, li > ol { margin: 0.4rem 0; }
+ul, ol { margin: 0.9rem 0; padding-left: 1.5rem; }
+li { margin: 0.45rem 0; }
+li > ul, li > ol { margin: 0.45rem 0; }
+li::marker { color: hsl(var(--muted-foreground)); }
 strong { font-weight: 600; }
 em { font-style: italic; }
-hr { border: none; border-top: 1px solid hsl(var(--border)); margin: 2.5rem 0; }
+hr { border: none; border-top: 1px solid hsl(var(--border)); margin: 3rem 0; }
 code {
   background: hsl(var(--muted));
   padding: 0.15rem 0.4rem;
   border-radius: calc(var(--radius) - 2px);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.875em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
 }
 blockquote {
   border-left: 2px solid hsl(var(--border));
-  margin: 1rem 0;
+  margin: 1.25rem 0;
   padding-left: 1rem;
   color: hsl(var(--muted-foreground));
   font-style: italic;
 }
-.table-wrap { overflow-x: auto; margin: 1.25rem 0; -webkit-overflow-scrolling: touch; }
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; -webkit-overflow-scrolling: touch; }
 table {
   width: 100%;
   border-collapse: collapse;
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }
 th, td {
   border: 1px solid hsl(var(--border));
-  padding: 0.5rem 0.75rem;
+  padding: 0.6rem 0.8rem;
   text-align: left;
   vertical-align: top;
 }
 th {
   background: hsl(var(--muted));
   font-weight: 600;
+  letter-spacing: -0.005em;
 }
 tr:nth-child(even) td { background: hsl(var(--accent) / 0.5); }
 a { color: hsl(var(--link)); text-decoration: underline; text-decoration-color: hsl(var(--link) / 0.4); text-underline-offset: 3px; }
 a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-hover)); }
-.subtitle { color: hsl(var(--muted-foreground)); font-size: 0.95rem; margin-bottom: 2rem; }
+.subtitle { color: hsl(var(--muted-foreground)); font-size: var(--text-sm); margin-bottom: 2rem; }
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 1.5rem 1rem;
-  margin: 1rem 0 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1.75rem 1.1rem;
+  margin: 1.25rem 0 2rem;
 }
 .book-card {
   display: flex;
@@ -302,34 +258,35 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
   box-shadow: 0 8px 18px hsl(0 0% 0% / 0.2);
 }
 .book-title {
-  margin-top: 0.55rem;
-  font-size: 0.8rem;
+  margin-top: 0.6rem;
+  font-size: var(--text-sm);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
 }
 .book-author {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: hsl(var(--muted-foreground));
-  margin-top: 0.15rem;
-  line-height: 1.3;
+  margin-top: 0.2rem;
+  line-height: 1.35;
 }
 
 /* Callouts — Apple Notes-style highlight: tinted background + matching
    tinted foreground text, not just a bordered quote. */
 .callout {
   border-radius: var(--radius);
-  padding: 1rem 1.25rem;
-  margin: 1.25rem 0;
+  padding: 1.1rem 1.3rem;
+  margin: 1.5rem 0;
 }
 .callout p { margin: 0.5rem 0; }
 .callout p:first-of-type { margin-top: 0; }
 .callout p:last-of-type { margin-bottom: 0; }
 .callout-label {
-  font-weight: 700;
-  font-size: 0.75rem;
+  font-weight: 650;
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.35rem !important;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem !important;
 }
 .callout-important {
   background: hsl(24 100% 95%);
@@ -363,36 +320,30 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 </style>
 </head>
 <body>
-<div class="toc-backdrop" onclick="document.body.classList.remove('toc-open')"></div>
-<button class="toc-fab" onclick="document.body.classList.add('toc-open')" aria-label="Open contents">
-  <span>Jump to section</span>
-  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-</button>
-<div class="layout">
-<nav class="toc">
-  <div class="toc-title">
-    <span>On this page</span>
-    <button class="toc-close" onclick="document.body.classList.remove('toc-open')" aria-label="Close contents">&times;</button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-title" href="#top">ADHD Education Guide</a>
+    <select class="jump" aria-label="Jump to section" onchange="jumpTo(this)">
+      <option value="">Jump to section</option>
+      <option value="start-here-the-5-minute-version">Start Here: The 5-Minute Version</option>
+      <option value="glossary">Glossary</option>
+      <option value="1-adult-adhd-inattentive-presentation-the-basics">1. Adult ADHD, Inattentive Presentation: The Basics</option>
+      <option value="2-how-it-actually-shows-up-day-to-day">2. How It Actually Shows Up Day-to-Day</option>
+      <option value="3-reframing-adhd-strengths-masking-rsd-and-burnout">3. Reframing ADHD: Strengths, Masking, RSD, and Burnout</option>
+      <option value="4-comorbidities-what-commonly-travels-with-adhd">4. Comorbidities: What Commonly Travels With ADHD</option>
+      <option value="5-treatment-landscape-for-general-understanding-not-medical-advice">5. Treatment Landscape (for general understanding, not medical advice)</option>
+      <option value="6-executive-function-strategies-practical-not-theoretical">6. Executive Function Strategies (practical, not theoretical)</option>
+      <option value="7-talking-about-it-constructively">7. Talking About It Constructively</option>
+      <option value="8-adhds-impact-on-long-term-relationships">8. ADHD&#x27;s Impact on Long-Term Relationships</option>
+      <option value="9-reading-list-resources">9. Reading List &amp; Resources</option>
+      <option value="10-input-log">10. Input Log</option>
+    </select>
   </div>
-  <ul>
-    <li><a href="#start-here-the-5-minute-version">Start Here: The 5-Minute Version</a></li>
-<li><a href="#glossary">Glossary</a></li>
-<li><a href="#1-adult-adhd-inattentive-presentation-the-basics">1. Adult ADHD, Inattentive Presentation: The Basics</a></li>
-<li><a href="#2-how-it-actually-shows-up-day-to-day">2. How It Actually Shows Up Day-to-Day</a></li>
-<li><a href="#3-reframing-adhd-strengths-masking-rsd-and-burnout">3. Reframing ADHD: Strengths, Masking, RSD, and Burnout</a></li>
-<li><a href="#4-comorbidities-what-commonly-travels-with-adhd">4. Comorbidities: What Commonly Travels With ADHD</a></li>
-<li><a href="#5-treatment-landscape-for-general-understanding-not-medical-advice">5. Treatment Landscape (for general understanding, not medical advice)</a></li>
-<li><a href="#6-executive-function-strategies-practical-not-theoretical">6. Executive Function Strategies (practical, not theoretical)</a></li>
-<li><a href="#7-talking-about-it-constructively">7. Talking About It Constructively</a></li>
-<li><a href="#8-adhds-impact-on-long-term-relationships">8. ADHD's Impact on Long-Term Relationships</a></li>
-<li><a href="#9-reading-list-resources">9. Reading List & Resources</a></li>
-<li><a href="#10-input-log">10. Input Log</a></li>
-  </ul>
-</nav>
+</header>
+<div class="layout" id="top">
 <main>
 <h1>ADHD Education Guide</h1>
 <p>A working document that consolidates articles, books, clinical material, and other sources on ADHD into one place, written for someone starting from zero with a focus on inattentive presentation. Each new source gets synthesized into the relevant section below rather than just linked and forgotten.</p>
-<hr />
 <h2 id="start-here-the-5-minute-version">Start Here: The 5-Minute Version<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#start-here-the-5-minute-version')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <ul>
 <li>ADHD is a neurodevelopmental condition affecting <strong>executive function</strong> — the brain's management system for attention, planning, memory, and self-regulation. It's not a focus problem so much as an <em>inconsistent regulation of attention</em> problem: too little focus on boring/routine things, sometimes too much focus (hyperfocus) on engaging things.</li>
@@ -404,7 +355,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <li>The most useful shift in mindset: symptoms (forgetfulness, interrupting, disorganization, frustration under pressure) are regulation issues with a documented neurological basis, not character flaws or effort problems.</li>
 <li>The modern (neurodiversity-informed) framing treats ADHD as a difference in brain wiring with real strengths (creativity, fast associative thinking, hyperfocus, resilience) alongside real challenges — not purely a deficit to be fixed. Both halves are true at once; leaning only on the deficit framing (or only on the strengths framing) misses the picture.</li>
 </ul>
-<hr />
 <h2 id="glossary">Glossary<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#glossary')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>Quick reference for terms and acronyms that show up in ADHD material and clinical reports.</p>
 <div class="table-wrap"><table>
@@ -509,7 +459,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 </tr>
 </tbody>
 </table></div>
-<hr />
 <h2 id="1-adult-adhd-inattentive-presentation-the-basics">1. Adult ADHD, Inattentive Presentation: The Basics<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#1-adult-adhd-inattentive-presentation-the-basics')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>ADHD in adults is frequently missed, especially the inattentive presentation, because it lacks the visible hyperactivity that drives most childhood referrals. A common pattern in adults diagnosed later in life:</p>
 <ul>
@@ -526,7 +475,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <p><strong>Key nuance on cognitive testing:</strong> objective cognitive tests (memory, attention, planning) are <em>not</em> diagnostic for ADHD. Someone can score within normal range or even above average on structured lab-style tasks and still have clinically significant ADHD — the disorder shows up as <em>inconsistency</em> across real-world contexts and over time, not as a uniform deficit. Novel, short, engaging test conditions don't reproduce the boredom/low-stimulation environments where ADHD symptoms are worst.</p>
 </div>
 <p><strong>Common comorbidities to watch for:</strong> mild-to-moderate depression and anxiety symptoms frequently co-occur and should be screened for, but don't necessarily indicate a separate primary disorder — they can be downstream of years of unmanaged ADHD-related friction (missed deadlines, relationship conflict, self-criticism). See Section 4 for a fuller breakdown of mental and physical health comorbidities.</p>
-<hr />
 <h2 id="2-how-it-actually-shows-up-day-to-day">2. How It Actually Shows Up Day-to-Day<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#2-how-it-actually-shows-up-day-to-day')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>Translating clinical language into lived patterns — useful for recognizing symptoms in the moment rather than in the abstract:</p>
 <ul>
@@ -541,7 +489,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <li><strong>Sensory sensitivity:</strong> heightened reactivity to noise, light, or texture shows up in some (not all) people with ADHD. It's not a core diagnostic symptom, but it can tip an environment from tolerable to overwhelming/distracting faster than it would for someone without ADHD — and the same sensitivity can go the other way, making vivid colors, music, or textures a source of real enjoyment rather than only a problem.</li>
 <li><strong>Self-perception:</strong> many adults with inattentive ADHD describe themselves as "perfectionists" — this can be a compensation strategy (redoing things carefully to catch errors) rather than a separate trait, and it's often exhausting to maintain.</li>
 </ul>
-<hr />
 <h2 id="3-reframing-adhd-strengths-masking-rsd-and-burnout">3. Reframing ADHD: Strengths, Masking, RSD, and Burnout<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#3-reframing-adhd-strengths-masking-rsd-and-burnout')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>The clinical symptom list (Sections 1-2) is only half the picture. This section covers the parts that don't show up on a diagnostic checklist but shape a lot of the day-to-day experience.</p>
 <p><strong>Strengths that come with the same wiring:</strong> the same traits that cause distraction in boring contexts often produce real advantages in the right context — fast associative thinking (spotting connections others miss), comfort improvising rather than following a rigid script, high energy and enthusiasm that's engaging to be around, and <strong>hyperfocus</strong>: the ability to lock onto something genuinely interesting to the exclusion of everything else. Hyperfocus is a double-edged sword — it can produce excellent, sustained work, but it can also cause someone to lose track of time, meals, or other responsibilities while absorbed in it.</p>
@@ -562,7 +509,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <li><em>"Oversharing"</em> — including extra context or detail is often an active attempt at clarity, not a boundary issue.</li>
 <li><em>"We're all a little ADHD sometimes"</em> — minimizes a condition with real, measurable functional impact; occasional distraction in a neurotypical person isn't the same thing.</li>
 </ul>
-<hr />
 <h2 id="4-comorbidities-what-commonly-travels-with-adhd">4. Comorbidities: What Commonly Travels With ADHD<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#4-comorbidities-what-commonly-travels-with-adhd')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>Roughly 70-75% of adults with ADHD have at least one other diagnosable condition. A treatment plan that only addresses attention symptoms and ignores this tends to underperform — and some of these conditions get <em>misdiagnosed instead of</em> ADHD, delaying accurate diagnosis for years. Worth knowing what to watch for.</p>
 <p><strong>Mental health comorbidities:</strong></p>
@@ -581,7 +527,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <li><strong>Hormonal sensitivity:</strong> ADHD symptom severity fluctuates with estrogen levels — symptoms commonly intensify premenstrually, postpartum, and across the perimenopause-to-menopause transition (see Section 5 for how this affects medication).</li>
 </ul>
 <p>A thorough diagnostic workup screens for all of this, not just core attention symptoms — it's a standard part of assessment, not an afterthought.</p>
-<hr />
 <h2 id="5-treatment-landscape-for-general-understanding-not-medical-advice">5. Treatment Landscape (for general understanding, not medical advice)<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#5-treatment-landscape-for-general-understanding-not-medical-advice')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>This is not a substitute for guidance from a treating physician — it's here so conversations about treatment options are easier to follow.</p>
 <p><strong>Medication</strong> (first-line stimulant options, per CADDRA guidance):</p>
@@ -612,7 +557,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <li><em>Lifestyle fundamentals</em> — regular exercise, consistent meal timing, and sleep hygiene are not just "nice to have," they're specifically called out in clinical guidance as materially affecting symptom severity.</li>
 </ul>
 <p><strong>Reference body:</strong> CADDRA (<a href="https://www.caddra.ca">caddra.ca</a>) publishes the clinical practice guidelines most Canadian clinicians work from.</p>
-<hr />
 <h2 id="6-executive-function-strategies-practical-not-theoretical">6. Executive Function Strategies (practical, not theoretical)<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#6-executive-function-strategies-practical-not-theoretical')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>Concrete tactics worth recognizing and supporting, since they're often more useful in the moment than general encouragement:</p>
 <ul>
@@ -629,7 +573,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <li><strong>Executive skills as a profile, not a single label:</strong> Dawson and Guare's <em>Smart but Scattered</em> framework treats executive skills (getting organized, staying focused, controlling impulses and emotions) as separate, trainable skills, each with its own strengths and weaknesses, rather than one pass/fail trait. Strategies work in three layers: <strong>change the environment</strong> first, <strong>teach the specific skill</strong> directly, then <strong>motivate use</strong> of it. It is written for children aged 4-13, but the same authors' adult version, <em>The Smart but Scattered Guide to Success</em>, applies the same profile-and-adjust approach to adults (<a href="https://guilford.com/books/The-Smart-but-Scattered-Guide-to-Success/Dawson-Guare/9781462516964/contents">publisher contents</a>). Because the framework describes executive skills in general, it is useful whether or not ADHD is the cause.</li>
 <li><strong>Mindfulness/meditation as a wellness practice, not a fix:</strong> some people with ADHD find a regular mindfulness or meditation practice genuinely useful for settling an active mind; others find traditional seated meditation doesn't click at all. Neither outcome means anything is being done "wrong" — it's a personal-fit tool to try alongside (not instead of) the strategies above, not a replacement for medication or coaching where those are indicated.</li>
 </ul>
-<hr />
 <h2 id="7-talking-about-it-constructively">7. Talking About It Constructively<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#7-talking-about-it-constructively')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>Notes on how to engage productively when ADHD comes up in conversation, without minimizing or over-clinicalizing it:</p>
 <ul>
@@ -642,7 +585,19 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <li>Self-advocacy (someone stating their own needs and working style directly) is a coping skill, not a complaint — worth being received as useful information rather than something to be talked out of.</li>
 <li>In many jurisdictions, a formal ADHD diagnosis can qualify someone for reasonable adjustments at school or work under disability law (e.g., extended time, written instructions, flexible deadlines) — this is a legal entitlement in many places, not a favor, if the topic of accommodations comes up.</li>
 </ul>
-<hr />
+<p><strong>Worked examples: everyday triggers.</strong> A "trigger" here means a specific, recurring thing in daily life that sets off a strong reaction. The rule for every example is that the <em>why</em> is never the last word: understanding the mechanism explains the reaction, but it doesn't settle what to do about it. Each one therefore has three parts: the mechanism, what the explanation does <em>not</em> excuse, and a concrete action. These are written from the perspective of the person having the reaction. The other person could be anyone in the household (a partner, a child, a roommate), and the pattern is the same.</p>
+<p><em>Why do piles trigger me?</em></p>
+<ul>
+<li><strong>Mechanism:</strong> Clutter and half-finished projects piling up usually isn't carelessness. It's a visible side effect of task-initiation paralysis and "task object permanence" (once something is out of sight, or has sat long enough to become background, it stops registering as an open task; see Section 2). The reaction on the <em>receiving</em> side is often bigger than "the room is messy." An uneven load of visible, unfinished stuff tends to stand in for a bigger question ("does the other person respect this household and me?"), which is the household-labor dynamic described in Section 8.</li>
+<li><strong>Not an excuse for:</strong> Piles sitting for weeks aren't automatically fine just because there's a mechanism behind them, and upkeep shouldn't default to one person. Naming the mechanism is about targeting the actual problem (visibility and initiation), not lowering the bar on follow-through.</li>
+<li><strong>Action:</strong> Out of sight becomes out of mind (Sections 2 and 6), so keep the <em>few</em> things that matter visible (open trays or hooks instead of closed drawers for active items) rather than relying on anyone to remember that a pile needs dealing with. When a pile does happen, treat it as a symptom to solve together (a 2-minute reset, not a solo cleanup or a lecture). Per Section 8, separate the person from the symptom from the response: the goal is fixing the visible cue, not scoring who "cares more" about the house.</li>
+</ul>
+<p><em>Why does it set me off when someone doesn't finish a task?</em></p>
+<ul>
+<li><strong>Mechanism:</strong> Starting several things and finishing few is a named ADHD pattern, not a motivation problem (Sections 1 and 2). The specific mechanism is usually <strong>task initiation paralysis</strong> (knowing exactly what needs doing, with no confusion about the steps, but being unable to start) combined with <strong>time blindness</strong> (underestimating how long the remaining steps will take). Section 7 above is explicit that this is a regulation issue, not a caring issue. The useful question in the moment is "what would reduce the load right now," not "why can't you just finish it."</li>
+<li><strong>Not an excuse for:</strong> This doesn't mean tasks don't need to get finished, that I should quietly absorb every unfinished thing myself, or that raising it is unfair. Self-advocacy (stating what's needed) goes both directions, mine included.</li>
+<li><strong>Action:</strong> Section 6 gives the concrete lever: task initiation paralysis responds to breaking the remaining work into one small, explicit next step, not to more encouragement or reminders about the whole task. In the moment, the highest-leverage move is to help name that one next step out loud, or to take a sub-piece off the plate entirely, rather than re-explaining the full task or tracking it through memory and nagging. A task taken off the plate outright tends to land better than a reminder.</li>
+</ul>
 <h2 id="8-adhds-impact-on-long-term-relationships">8. ADHD's Impact on Long-Term Relationships<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#8-adhds-impact-on-long-term-relationships')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>When one partner has ADHD, couples tend to develop a small number of highly predictable dynamics: a symptom triggers a response, which triggers a further response, and it's usually the escalation — not the original symptom — that does the lasting damage. Naming this pattern explicitly, rather than assigning blame to either partner, is the most useful first step in breaking it.</p>
 <p><strong>The core mechanic — symptom, response, response.</strong> An untreated ADHD symptom (distraction, forgetting, disorganization) is often read by the other partner as a statement about the relationship itself ("he doesn't love me," "she doesn't respect me") rather than what it usually is: an attention-regulation issue. The hurt that follows, and the defensiveness or withdrawal that responds to that hurt, is what compounds into a lasting cycle. Addressing only the "response" side — arguing about fairness or intent — rarely resolves anything if the underlying symptom stays untreated.</p>
@@ -670,7 +625,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <li><strong>Deliberate, scheduled novelty.</strong> Simply spending time together doesn't reliably rebuild a strained connection, but doing something new and mutually engaging together does, and relatively quickly, according to relationship research cited in this material. Waiting to "feel like it" before reintroducing shared fun usually means it never happens.</li>
 </ul>
 <p>This section draws on <em>The ADHD Effect on Marriage</em> (see Reading List below) — worth reading directly if this pattern sounds familiar and a fuller framework would help.</p>
-<hr />
 <h2 id="9-reading-list-resources">9. Reading List &amp; Resources<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#9-reading-list-resources')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p><strong>Books:</strong></p>
 <div class="book-grid">
@@ -698,7 +652,6 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 <ul>
 <li>The Faster Than Normal Podcast — <a href="https://fasterthannormal.com">fasterthannormal.com</a></li>
 </ul>
-<hr />
 <h2 id="10-input-log">10. Input Log<button class="heading-copy" type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#10-input-log')" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></h2>
 <p>Running log of sources fed into this guide, newest first. Add each new entry at the top, then fold the actual substance into the relevant section above.</p>
 <div class="table-wrap"><table>
@@ -711,6 +664,12 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026-11-16</td>
+<td>Personal trigger notes (generalized; no individuals identified)</td>
+<td>Two recurring household triggers (visible piles, unfinished tasks) worked through as mechanism / not-an-excuse / action, grounded in existing sections</td>
+<td>Section 7</td>
+</tr>
 <tr>
 <td>2026-11-16</td>
 <td><em>Smart but Scattered</em>, Peg Dawson &amp; Richard Guare (Guilford Press; audiobook, unabridged)</td>
@@ -752,9 +711,18 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
 </main>
 </div>
 <script>
-document.querySelectorAll('.toc a').forEach(function (a) {
-  a.addEventListener('click', function () { document.body.classList.remove('toc-open'); });
-});
+// Scroll to the chosen heading directly. Setting location.hash alone does
+// nothing when the hash is already that value (e.g. picking the same
+// section twice), so scrollIntoView does the scroll and history is updated
+// only when the hash actually changes.
+function jumpTo(sel) {
+  var id = sel.value;
+  sel.selectedIndex = 0;
+  var el = id && document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView();
+  if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+}
 </script>
 </body>
 </html>

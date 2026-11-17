@@ -6,11 +6,12 @@ Run this after any edit to the guide:
     python3 build.py
 
 No React, no build tooling, no framework — just markdown -> HTML,
-styled with shadcn/ui's default (zinc) design tokens for typography,
-color, and spacing. Static file, works by double-clicking it open
+styled with shadcn/ui's default (zinc) color tokens and the Geist font,
+on a 1.25 modular type scale. Static file, works by double-clicking it open
 in a browser.
 """
 import re
+import html as htmllib
 import markdown
 from pathlib import Path
 
@@ -29,6 +30,22 @@ CSS = """
   --radius: 0.5rem;
   --link: 217 91% 45%;
   --link-hover: 217 91% 35%;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale: a 1.25 (major third) ratio anchored on a 17px body.
+     Each step is the previous one x1.25, rounded to a clean rem value. */
+  --text-xs: 0.75rem;     /* labels, callout tags, book authors */
+  --text-sm: 0.875rem;    /* tables, captions, book titles */
+  --text-base: 1.0625rem; /* body copy (17px) */
+  --text-lg: 1.25rem;     /* lead paragraph, h3 */
+  --text-xl: 1.75rem;     /* h2 */
+  --text-2xl: clamp(2.125rem, 1.6rem + 2.2vw, 2.75rem); /* h1, fluid */
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.65;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -43,177 +60,109 @@ CSS = """
   }
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: ui-sans-serif, system-ui, -apple-system, "Inter", "Segoe UI", sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  font-feature-settings: "kern", "liga", "calt";
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .layout {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 720px);
-  gap: 3rem;
-  max-width: 1040px;
+  max-width: 46rem;
   margin: 0 auto;
-  padding: 3rem 1.5rem 6rem;
+  padding: 3rem 1.5rem 7rem;
 }
-/* Desktop-default nav (sticky sidebar). The mobile media query below
-   overrides this — it must come AFTER this block in the stylesheet for
-   the override to win the cascade on small screens. */
-.toc-fab { display: none; }
-.toc-backdrop { display: none; }
-nav.toc {
+@media (max-width: 640px) {
+  .layout { padding: 2rem 1.25rem 5rem; }
+  h2 { margin-top: 2.75rem; }
+}
+
+/* Sticky top bar with a native <select> jump control. */
+.topbar {
   position: sticky;
-  top: 2rem;
-  align-self: start;
-  font-size: 0.875rem;
-  border-right: 1px solid hsl(var(--border));
-  padding-right: 1.5rem;
-  max-height: calc(100vh - 4rem);
-  overflow-y: auto;
+  top: 0;
+  z-index: 30;
+  background: hsl(var(--background) / 0.85);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid hsl(var(--border));
 }
-nav.toc .toc-title {
+.topbar-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+}
+.topbar-title {
+  font-size: var(--text-sm);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.75rem;
-  color: hsl(var(--muted-foreground));
-  margin-bottom: 0.75rem;
-}
-nav.toc .toc-close { display: none; }
-nav.toc ul { list-style: none; margin: 0; padding: 0; }
-nav.toc li { margin: 0.35rem 0; }
-nav.toc a {
-  color: hsl(var(--muted-foreground));
+  letter-spacing: -0.01em;
+  color: hsl(var(--foreground));
   text-decoration: none;
-  display: block;
-  padding: 0.15rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-nav.toc a:hover { color: hsl(var(--foreground)); }
-
-@media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; padding: 1.5rem 1.25rem 6rem; gap: 1.5rem; }
-  h1 { font-size: 1.5rem; }
-  h2 { font-size: 1.25rem; }
-
-  /* Collapsed by default. The trigger looks like a shadcn outline button;
-     opening it pops a compact menu directly above the trigger — a jump
-     menu, not a full-screen sheet. */
-  .toc-fab {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    position: fixed;
-    left: 1.1rem;
-    right: 1.1rem;
-    bottom: 1.1rem;
-    width: auto;
-    background: hsl(var(--background));
-    color: hsl(var(--foreground));
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius);
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    box-shadow: 0 2px 10px hsl(0 0% 0% / 0.15);
-    cursor: pointer;
-    z-index: 40;
-  }
-  .toc-fab .chevron {
-    width: 1rem;
-    height: 1rem;
-    flex-shrink: 0;
-    color: hsl(var(--muted-foreground));
-    transition: transform 0.15s ease;
-  }
-  body.toc-open .toc-fab .chevron { transform: rotate(180deg); }
-
-  .toc-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: transparent;
-    pointer-events: none;
-    z-index: 45;
-  }
-  body.toc-open .toc-backdrop { pointer-events: auto; }
-
-  nav.toc {
-    position: fixed;
-    left: 1.1rem;
-    right: 1.1rem;
-    top: auto;
-    bottom: 4.6rem;
-    width: auto;
-    max-height: 55vh;
-    overflow-y: auto;
-    border-right: none;
-    background: hsl(var(--background));
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius);
-    padding: 0.4rem;
-    box-shadow: 0 12px 30px hsl(0 0% 0% / 0.2);
-    transform: translateY(0.5rem) scale(0.97);
-    transform-origin: bottom center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    z-index: 50;
-  }
-  body.toc-open nav.toc {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-  }
-  nav.toc .toc-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.4rem 0.5rem;
-    margin-bottom: 0.15rem;
-  }
-  nav.toc .toc-close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border: none;
-    color: hsl(var(--muted-foreground));
-    width: 1.5rem;
-    height: 1.5rem;
-    font-size: 1rem;
-    line-height: 1;
-    cursor: pointer;
-  }
-  nav.toc li { margin: 0.1rem 0; }
-  nav.toc a {
-    padding: 0.5rem 0.55rem;
-    border-radius: calc(var(--radius) - 2px);
-    font-size: 0.85rem;
-  }
-  nav.toc a:hover { background: hsl(var(--accent)); color: hsl(var(--foreground)); }
+.jump {
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 0.4rem 2rem 0.4rem 0.7rem;
+  max-width: 55%;
+  cursor: pointer;
+  /* Replace the browser's edge-hugging arrow with an inset chevron. The
+     control is still a native <select>, so the OS picker is unchanged. */
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 1rem 1rem;
+}
+@media (max-width: 640px) {
+  .topbar-inner { padding: 0.5rem 1.25rem; }
 }
 
 main { min-width: 0; }
 h1 {
-  font-size: 1.875rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  margin: 0 0 0.5rem;
+  font-size: var(--text-2xl);
+  font-weight: 650;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.035em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+/* The intro paragraph directly under the title reads as a lead. */
+h1 + p {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5rem;
 }
 h2 {
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.028em;
   border-bottom: 1px solid hsl(var(--border));
-  padding-bottom: 0.5rem;
-  margin: 2.5rem 0 1rem;
-  scroll-margin-top: 2rem;
+  padding-bottom: 0.6rem;
+  margin: 3.5rem 0 1.25rem;
+  scroll-margin-top: 4.5rem;
+  text-wrap: balance;
 }
 h2 .heading-copy {
   display: inline-flex;
@@ -240,60 +189,65 @@ h2 .heading-copy:hover { color: hsl(var(--foreground)); }
   h2 .heading-copy { opacity: 0.55; }
 }
 h3 {
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
   font-weight: 600;
-  margin: 1.75rem 0 0.5rem;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.02em;
+  margin: 2.25rem 0 0.5rem;
   scroll-margin-top: 2rem;
 }
-p { margin: 0.9rem 0; }
+p { margin: 1rem 0; }
 p:first-of-type { margin-top: 0.25rem; }
-ul, ol { margin: 0.75rem 0; padding-left: 1.4rem; }
-li { margin: 0.4rem 0; }
-li > ul, li > ol { margin: 0.4rem 0; }
+ul, ol { margin: 0.9rem 0; padding-left: 1.5rem; }
+li { margin: 0.45rem 0; }
+li > ul, li > ol { margin: 0.45rem 0; }
+li::marker { color: hsl(var(--muted-foreground)); }
 strong { font-weight: 600; }
 em { font-style: italic; }
-hr { border: none; border-top: 1px solid hsl(var(--border)); margin: 2.5rem 0; }
+hr { border: none; border-top: 1px solid hsl(var(--border)); margin: 3rem 0; }
 code {
   background: hsl(var(--muted));
   padding: 0.15rem 0.4rem;
   border-radius: calc(var(--radius) - 2px);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.875em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
 }
 blockquote {
   border-left: 2px solid hsl(var(--border));
-  margin: 1rem 0;
+  margin: 1.25rem 0;
   padding-left: 1rem;
   color: hsl(var(--muted-foreground));
   font-style: italic;
 }
-.table-wrap { overflow-x: auto; margin: 1.25rem 0; -webkit-overflow-scrolling: touch; }
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; -webkit-overflow-scrolling: touch; }
 table {
   width: 100%;
   border-collapse: collapse;
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }
 th, td {
   border: 1px solid hsl(var(--border));
-  padding: 0.5rem 0.75rem;
+  padding: 0.6rem 0.8rem;
   text-align: left;
   vertical-align: top;
 }
 th {
   background: hsl(var(--muted));
   font-weight: 600;
+  letter-spacing: -0.005em;
 }
 tr:nth-child(even) td { background: hsl(var(--accent) / 0.5); }
 a { color: hsl(var(--link)); text-decoration: underline; text-decoration-color: hsl(var(--link) / 0.4); text-underline-offset: 3px; }
 a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-hover)); }
-.subtitle { color: hsl(var(--muted-foreground)); font-size: 0.95rem; margin-bottom: 2rem; }
+.subtitle { color: hsl(var(--muted-foreground)); font-size: var(--text-sm); margin-bottom: 2rem; }
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 1.5rem 1rem;
-  margin: 1rem 0 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1.75rem 1.1rem;
+  margin: 1.25rem 0 2rem;
 }
 .book-card {
   display: flex;
@@ -316,34 +270,35 @@ a:hover { color: hsl(var(--link-hover)); text-decoration-color: hsl(var(--link-h
   box-shadow: 0 8px 18px hsl(0 0% 0% / 0.2);
 }
 .book-title {
-  margin-top: 0.55rem;
-  font-size: 0.8rem;
+  margin-top: 0.6rem;
+  font-size: var(--text-sm);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
 }
 .book-author {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: hsl(var(--muted-foreground));
-  margin-top: 0.15rem;
-  line-height: 1.3;
+  margin-top: 0.2rem;
+  line-height: 1.35;
 }
 
 /* Callouts — Apple Notes-style highlight: tinted background + matching
    tinted foreground text, not just a bordered quote. */
 .callout {
   border-radius: var(--radius);
-  padding: 1rem 1.25rem;
-  margin: 1.25rem 0;
+  padding: 1.1rem 1.3rem;
+  margin: 1.5rem 0;
 }
 .callout p { margin: 0.5rem 0; }
 .callout p:first-of-type { margin-top: 0; }
 .callout p:last-of-type { margin-bottom: 0; }
 .callout-label {
-  font-weight: 700;
-  font-size: 0.75rem;
+  font-weight: 650;
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.35rem !important;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem !important;
 }
 .callout-important {
   background: hsl(24 100% 95%);
@@ -445,21 +400,21 @@ def build():
     src_text = convert_book_grid(src_text)
 
     # Split off the H1 title + intro line so we can render the rest as the
-    # scrollable body, and collect H2s for the sidebar TOC.
+    # scrollable body, and collect H2s so each can get an id for its copy-link button.
     lines = src_text.splitlines()
     title = lines[0].lstrip("# ").strip()
 
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "md_in_html"])
     body_html = md.convert(src_text)
 
-    # Build TOC from H2s (## ...) in source order.
+    # Collect H2s (## ...) in source order to generate heading ids.
     toc_items = []
     for line in lines:
         if line.startswith("## "):
             heading = line[3:].strip()
             toc_items.append((slugify(heading), heading))
 
-    # Inject id= into each <h2> in the rendered HTML so TOC links resolve.
+    # Inject id= into each <h2> in the rendered HTML so copy-link URLs resolve.
     idx = 0
 
     def add_id(match):
@@ -492,8 +447,8 @@ def build():
         flags=re.DOTALL,
     )
 
-    toc_html = "\n".join(
-        f'<li><a href="#{slug}">{heading}</a></li>' for slug, heading in toc_items
+    opts_html = "\n      ".join(
+        f'<option value="{slug}">{htmllib.escape(heading)}</option>' for slug, heading in toc_items
     )
 
     html = f"""<!doctype html>
@@ -502,32 +457,39 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
-<div class="toc-backdrop" onclick="document.body.classList.remove('toc-open')"></div>
-<button class="toc-fab" onclick="document.body.classList.add('toc-open')" aria-label="Open contents">
-  <span>Jump to section</span>
-  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-</button>
-<div class="layout">
-<nav class="toc">
-  <div class="toc-title">
-    <span>On this page</span>
-    <button class="toc-close" onclick="document.body.classList.remove('toc-open')" aria-label="Close contents">&times;</button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-title" href="#top">{title}</a>
+    <select class="jump" aria-label="Jump to section" onchange="jumpTo(this)">
+      <option value="">Jump to section</option>
+      {opts_html}
+    </select>
   </div>
-  <ul>
-    {toc_html}
-  </ul>
-</nav>
+</header>
+<div class="layout" id="top">
 <main>
 {body_html}
 </main>
 </div>
 <script>
-document.querySelectorAll('.toc a').forEach(function (a) {{
-  a.addEventListener('click', function () {{ document.body.classList.remove('toc-open'); }});
-}});
+// Scroll to the chosen heading directly. Setting location.hash alone does
+// nothing when the hash is already that value (e.g. picking the same
+// section twice), so scrollIntoView does the scroll and history is updated
+// only when the hash actually changes.
+function jumpTo(sel) {{
+  var id = sel.value;
+  sel.selectedIndex = 0;
+  var el = id && document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView();
+  if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+}}
 </script>
 </body>
 </html>
